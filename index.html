@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Dashboard</title>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-hover: #45a049;
+            --bg: #eef2f5;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 400px;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        button:hover { background: var(--primary-hover); }
+        button:disabled { background: #a5d6a7; cursor: not-allowed; }
+
+        .btn-withdraw { background: #ff9800; }
+        .btn-withdraw:hover { background: #e68a00; }
+
+        .btn-logout { background: #f44336; margin-top: 20px; }
+        .btn-logout:hover { background: #da190b; }
+
+        /* Dashboard Styles */
+        .hidden { display: none !important; }
+
+        .profile-card {
+            background: #f8fcf9;
+            border: 1px solid #c8e6c9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .profile-item:last-child { margin-bottom: 0; }
+
+        .profile-item span.val {
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .profile-item span.balance {
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #eee;
+            margin: 25px 0;
+        }
+
+        /* Toast Notification (Replaces Terminal) */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        #toast.success { background-color: var(--primary); }
+        #toast.error { background-color: #f44336; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- ================= LOGIN PAGE ================= -->
+    <div id="loginPage">
+        <h2>Welcome Back</h2>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="phone" placeholder="Enter Phone Number">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter Password">
+        </div>
+        <button onclick="login()" id="btnLogin">Login</button>
+    </div>
+
+    <!-- ================= DASHBOARD PAGE ================= -->
+    <div id="dashboardPage" class="hidden">
+        <h2>Dashboard</h2>
+        
+        <div class="profile-card">
+            <div class="profile-item">
+                <span>Nickname</span>
+                <span class="val" id="d_nick">-</span>
+            </div>
+            <div class="profile-item">
+                <span>Main Balance</span>
+                <span class="val balance" id="d_bal">0</span>
+            </div>
+            <div class="profile-item">
+                <span>Withdrawable</span>
+                <span class="val balance" id="d_wbal">0</span>
+            </div>
+            <div class="profile-item">
+                <span>Invite Code</span>
+                <span class="val" id="d_inv">-</span>
+            </div>
+        </div>
+
+        <h3>Make Withdrawal</h3>
+        <div class="form-group">
+            <label>Bank Card ID</label>
+            <input type="number" id="cardId" placeholder="Enter Bank Card ID">
+        </div>
+        <div class="form-group">
+            <label>Amount</label>
+            <input type="number" id="amount" placeholder="Enter Amount">
+        </div>
+        
+        <button onclick="withdraw()" class="btn-withdraw" id="btnWithdraw">Submit Withdrawal</button>
+        <button onclick="logout()" class="btn-logout">Logout</button>
+    </div>
+
+</div>
+
+<!-- Toast Notification Popup -->
+<div id="toast">Notification</div>
+
+<script>
+    // Direct API URL
+    const BASE_URL = "https://api.aalottery.games";
+    let authToken = "";
+
+    // Replaces the terminal with a popup notification
+    function showToast(message, type = 'success') {
+        const toast = document.getElementById("toast");
+        toast.innerText = message;
+        toast.className = `show ${type}`;
+        
+        // Hide after 3 seconds
+        setTimeout(function(){ 
+            toast.className = toast.className.replace("show", ""); 
+        }, 3000);
+    }
+
+    // 1. LOGIN FUNCTION
+    async function login() {
+        const phone = document.getElementById('phone').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const btn = document.getElementById('btnLogin');
+
+        if (!phone || !password) {
+            return showToast("Please enter phone and password", "error");
+        }
+
+        btn.disabled = true;
+        btn.innerText = "Logging in...";
+
+        try {
+            const response = await fetch(`${BASE_URL}/hall/api/usr/v1/info/login/password`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({ phone: phone, password: password })
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                showToast("Login Successful!");
+                authToken = data.data.token;
+                
+                // Switch from Login Page to Dashboard Page
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('dashboardPage').classList.remove('hidden');
+                
+                // Load the user details
+                fetchProfile();
+            } else {
+                showToast("Login failed: " + data.msg, "error");
+            }
+        } catch (error) {
+            showToast("Network Error. Ensure CORS extension is ON.", "error");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Login";
+        }
+    }
+
+    // 2. FETCH PROFILE (Dashboard Data)
+    async function fetchProfile() {
+        try {
+            const response = await fetch(`${BASE_URL}/hall/api/usr/v1/info/get`, {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json",
+                    "Authorization": authToken,
+                    "Token": authToken
+                }
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                const u = data.data;
+                document.getElementById('d_nick').innerText = u.nickName || 'N/A';
+                document.getElementById('d_bal').innerText = u.balance || 0;
+                document.getElementById('d_wbal').innerText = u.withdrawBalance || 0;
+                document.getElementById('d_inv').innerText = u.inviteCode || 'N/A';
+            } else {
+                showToast("Failed to load profile data", "error");
+            }
+        } catch (error) {
+            showToast("Error loading profile", "error");
+        }
+    }
+
+    // 3. WITHDRAW FUNCTION
+    async function withdraw() {
+        const cardId = document.getElementById('cardId').value.trim();
+        const amount = document.getElementById('amount').value.trim();
+        const btn = document.getElementById('btnWithdraw');
+
+        if (!cardId || !amount) {
+            return showToast("Please enter both Card ID and Amount", "error");
+        }
+
+        btn.disabled = true;
+        btn.innerText = "Processing...";
+
+        try {
+            const response = await fetch(`${BASE_URL}/hall/api/finance/v1/wd/balance`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "Authorization": authToken,
+                    "Token": authToken
+                },
+                body: JSON.stringify({ 
+                    bankcardId: parseInt(cardId), 
+                    amount: parseInt(amount) 
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.msg === "Successfully") {
+                showToast(`Withdrew ${amount} Successfully!`);
+                
+                // Clear inputs
+                document.getElementById('cardId').value = '';
+                document.getElementById('amount').value = '';
+                
+                // Refresh balance immediately after withdrawal
+                fetchProfile(); 
+            } else {
+                showToast("Failed: " + data.msg, "error");
+            }
+        } catch (error) {
+            showToast("Error during withdrawal", "error");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Submit Withdrawal";
+        }
+    }
+
+    // 4. LOGOUT FUNCTION
+    function logout() {
+        authToken = "";
+        document.getElementById('phone').value = "";
+        document.getElementById('password').value = "";
+        
+        document.getElementById('dashboardPage').classList.add('hidden');
+        document.getElementById('loginPage').classList.remove('hidden');
+        
+        showToast("Logged out successfully", "success");
+    }
+</script>
+
+</body>
+</html>
