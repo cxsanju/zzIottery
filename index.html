@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neon Lottery</title>
+    <title>Neon Lottery Dashboard</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
 
@@ -475,6 +475,62 @@
         .nickname-reward-dialog .signup-confirm-actions { margin-top:4px; }
 
 
+
+    /* Unique midnight-teal bonus hub theme */
+    #page-bonus { color:#eef7ff; }
+    #page-bonus > .page-title { color:#72e6d0; letter-spacing:.4px; }
+    #page-bonus .bonus-balance-card {
+        background:linear-gradient(120deg,#122c3b,#183d4b 60%,#1a3146);
+        border:1px solid rgba(114,230,208,.35); border-radius:16px;
+        box-shadow:0 10px 28px rgba(0,0,0,.18);
+    }
+    #page-bonus .bonus-invite-panel, #page-referrals .bonus-invite-panel {
+        background:linear-gradient(135deg,#142b45,#1b4760 55%,#214b58);
+        border:1px solid rgba(100,210,225,.42); border-radius:17px;
+        padding:16px; margin-bottom:15px; overflow:hidden;
+    }
+    #page-bonus .bonus-panel-heading, #page-referrals .bonus-panel-heading { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+    #page-bonus .bonus-panel-heading, #page-referrals .bonus-panel-heading h3 { margin:0;color:#e9fbff;font-size:17px;font-weight:900; }
+    #page-bonus .bonus-panel-sub, #page-referrals .bonus-panel-sub { color:#b7d4df;font-size:11px;margin:5px 0 13px; }
+    #page-bonus .bonus-invite-strip, #page-referrals .bonus-invite-strip { display:flex;gap:10px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin; }
+    #page-bonus .bonus-invite-person, #page-referrals .bonus-invite-person { flex:0 0 66px;text-align:center; }
+    #page-bonus .bonus-invite-person, #page-referrals .bonus-invite-person .person-icon { font-size:25px;line-height:30px;filter:drop-shadow(0 2px 4px #071a2b); }
+    #page-bonus .bonus-invite-person, #page-referrals .bonus-invite-person .invite-value { color:#9ff5df;font-size:12px;font-weight:900;margin:3px 0 6px;white-space:nowrap; }
+    #page-bonus .bonus-invite-person, #page-referrals .bonus-invite-person button {
+        width:100%;border:1px solid #6fe0ce;background:rgba(6,30,48,.35);color:#baffef;
+        border-radius:20px;padding:6px 4px;font-size:10px;font-weight:800;cursor:pointer;
+    }
+    #page-bonus .bonus-section-heading { display:flex;align-items:center;justify-content:space-between;margin:17px 2px 9px; }
+    #page-bonus .bonus-section-heading h3 { margin:0;color:#a8f3e3;font-size:16px;font-weight:900;letter-spacing:.3px; }
+    #page-bonus .bonus-section-heading span { color:#8fb5c4;font-size:10px; }
+    #page-bonus .bonus-list-card {
+        background:linear-gradient(115deg,#14283b,#1a3549 70%,#203e4b);
+        border:1px solid rgba(120,190,205,.24);border-radius:13px;
+        padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px;
+        box-shadow:0 5px 16px rgba(0,0,0,.12);
+    }
+    #page-bonus .bonus-list-icon { flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;font-size:23px; }
+    #page-bonus .bonus-list-copy { min-width:0;flex:1; }
+    #page-bonus .bonus-list-copy strong { display:block;color:#f1f8ff;font-size:12px;font-weight:850;line-height:1.35; }
+    #page-bonus .bonus-list-copy small { display:block;color:#a9c2d0;font-size:10px;line-height:1.35;margin-top:2px; }
+    #page-bonus .bonus-list-copy .bonus-live-status { color:#70e3c3;font-size:10px;margin-top:3px; }
+    #page-bonus .bonus-list-action {
+        flex:0 0 auto;min-width:78px;border:1px solid #63d9c4;background:rgba(26,130,120,.22);
+        color:#aaffeb;border-radius:22px;padding:8px 11px;font-size:10px;font-weight:900;cursor:pointer;
+    }
+    #page-bonus .bonus-list-action:disabled { opacity:.55;cursor:not-allowed; }
+    #page-bonus .bonus-vip-panel {
+        background:linear-gradient(135deg,#202b46,#28385b 55%,#263f54);
+        border:1px solid rgba(155,174,255,.35);border-radius:16px;padding:15px;margin:14px 0;
+    }
+    #page-bonus .bonus-vip-panel h3 { color:#c8d5ff!important; }
+    #page-bonus .bonus-vip-panel .vip-tier-claim { background:linear-gradient(100deg,#5879c8,#7b65bb);color:white;border-radius:9px; }
+    #page-bonus .bonus-hidden-status { display:block; }
+    @media(max-width:420px) {
+        #page-bonus .bonus-list-card { gap:8px;padding:10px; }
+        #page-bonus .bonus-list-action { min-width:72px;padding:7px 8px; }
+    }
+
 </style>
 </head>
 <body>
@@ -658,6 +714,16 @@
                     <button class="card-btn">Logout ▶</button>
                 </div>
             </div>
+
+            <!-- DASHBOARD FREE SPIN -->
+            <div class="info-box daily-reward-card" id="dashboardFreeSpinCard" style="margin-top:16px;">
+                <div class="avatar-reward-icon">🎡</div>
+                <h3>FREE SPIN</h3>
+                <p>Use your available free spins here.</p>
+                <div class="daily-free-spin-count" id="dailyFreeSpinCount" aria-live="polite">Free Spins Available: —</div>
+                <button type="button" class="btn-action daily-draw-button" id="btnDailyDraw" onclick="drawDailySpin()">SPIN NOW</button>
+                <div id="dailyDrawStatus" class="avatar-reward-status" aria-live="polite"></div>
+            </div>
         </div>
 
         <!-- ================= LAUNCH GAMES PAGE ================= -->
@@ -812,6 +878,18 @@
                 <h1 style="font-size:32px; color:var(--neon-pink); margin-bottom:15px;" id="r_inv">---</h1>
                 <button class="btn-action" onclick="copyInviteCode()">COPY CODE</button>
             </div>
+            <div class="bonus-invite-panel">
+                <div class="bonus-panel-heading"><h3>👥 INVITE FRIENDS</h3><span style="font-size:18px;color:#9fe9df;">ⓘ</span></div>
+                <div class="bonus-panel-sub">Share your invite code. Referral rewards depend on successful qualifying activity.</div>
+                <div class="bonus-invite-strip">
+                    <div class="bonus-invite-person"><div class="person-icon">👤</div><div class="invite-value">🪙 200</div><button type="button" onclick="copyInviteCode()">INVITE</button></div>
+                    <div class="bonus-invite-person"><div class="person-icon">👤</div><div class="invite-value">🪙 200</div><button type="button" onclick="copyInviteCode()">INVITE</button></div>
+                    <div class="bonus-invite-person"><div class="person-icon">👤</div><div class="invite-value">🪙 200</div><button type="button" onclick="copyInviteCode()">INVITE</button></div>
+                    <div class="bonus-invite-person"><div class="person-icon">👤</div><div class="invite-value">🪙 200</div><button type="button" onclick="copyInviteCode()">INVITE</button></div>
+                    <div class="bonus-invite-person"><div class="person-icon">👤</div><div class="invite-value">🪙 200</div><button type="button" onclick="copyInviteCode()">INVITE</button></div>
+                </div>
+                <div style="font-size:10px;color:#a9c8d5;margin-top:7px;">Your invite code: <b id="bonusInviteCodeDisplay" style="color:#baffef;">---</b></div>
+            </div>
             <div class="info-box" style="text-align:center;border:1px solid rgba(0,210,255,.35);">
                 <div style="font-size:36px;margin-bottom:8px;">🎁</div>
                 <h3 style="color:var(--neon-blue);margin-bottom:8px;">Referral Bonus</h3>
@@ -829,32 +907,47 @@
         <!-- ================= PAGE 7: BONUS ================= -->
         <div id="page-bonus" class="page-section">
             <div class="page-title">Bonus Details</div>
-            <div class="info-box">
-                <div class="info-row"><span>Bonus Balance</span><span class="val" id="b_bal">₹0.00</span></div>
+            <div class="info-box bonus-balance-card"><div class="info-row"><span style="color:#b8d9e4;">BONUS BALANCE</span><span class="val" id="b_bal" style="color:#83f0d8;font-weight:900;">₹0.00</span></div></div>
+
+            <div class="bonus-section-heading"><h3>🎁 DAILY REWARDS</h3><span>Daily rewards, ready to claim</span></div>
+            
+            <div class="bonus-list-card daily-reward-card daily-checkin-bonus-card">
+                <div class="bonus-list-icon">🎁</div>
+                <div class="bonus-list-copy"><strong>Daily Check In</strong><small>Claim your daily check-in reward</small><span id="dailyRewardEligibility" class="bonus-live-status">Checking status...</span><div id="dailyRewardStatus" class="avatar-reward-status bonus-hidden-status" aria-live="polite"></div></div>
+                <button type="button" class="bonus-list-action" id="btnDailyReward" onclick="claimDailyReward()">CLAIM</button>
             </div>
-            <div class="info-box daily-reward-card">
-                <div class="avatar-reward-icon">📅</div>
-                <h3>Daily Spin Bonus</h3>
-                <p>Claim your daily login spin reward.</p>
-                <button type="button" class="btn-action" id="btnDailyReward" onclick="claimDailyReward()">CLAIM DAILY SPIN BONUS</button>
-                <div class="daily-free-spin-count" id="dailyFreeSpinCount" aria-live="polite">Free Spins Available: —</div>
-                <button type="button" class="btn-action daily-draw-button" id="btnDailyDraw" onclick="drawDailySpin()">SPIN NOW</button>
-                <div id="dailyRewardStatus" class="avatar-reward-status" aria-live="polite"></div>
-                <div id="dailyDrawStatus" class="avatar-reward-status" aria-live="polite"></div>
+            <div class="bonus-list-card lucky-free-spin-card">
+                <div class="bonus-list-icon">🎰</div>
+                <div class="bonus-list-copy"><strong>Lucky Free Spin <span style="color:#ffbd72;">✦ 1</span></strong><small>Log in daily to get 1 free Lucky Spin</small><span id="luckyFreeSpinInfo" class="bonus-live-status">Free spins available: —</span><div id="luckyFreeSpinStatus" class="avatar-reward-status bonus-hidden-status" aria-live="polite"></div></div>
+                <button type="button" class="bonus-list-action" id="btnLuckyFreeSpin" onclick="claimLuckyFreeSpin()">CLAIM</button>
             </div>
-            <div class="info-box betcomp-reward-card">
-                <div class="avatar-reward-icon">🛡️</div>
-                <h3>Bet Compensation</h3>
-                <p>Claim your available bet compensation bonus.</p>
-                <button type="button" class="btn-action" id="btnBetCompReward" onclick="claimCampaignBonus('betComp')">CLAIM BET COMPENSATION</button>
-                <div id="betCompRewardStatus" class="avatar-reward-status" aria-live="polite"></div>
+            <div class="bonus-list-card betcomp-reward-card">
+                <div class="bonus-list-icon">🛡️</div>
+                <div class="bonus-list-copy"><strong>Bet Compensation</strong><small>Claim eligible bet compensation</small><div id="betCompRewardStatus" class="avatar-reward-status bonus-hidden-status" aria-live="polite"></div></div>
+                <button type="button" class="bonus-list-action" id="btnBetCompReward" onclick="claimCampaignBonus('betComp')">CHECK</button>
             </div>
-            <div class="info-box rebate-reward-card">
-                <div class="avatar-reward-icon">🎁</div>
-                <h3>Rebate Bonus</h3>
-                <p>Claim your available rebate bonus.</p>
-                <button type="button" class="btn-action" id="btnRebateReward" onclick="claimCampaignBonus('rebate')">CLAIM REBATE BONUS</button>
-                <div id="rebateRewardStatus" class="avatar-reward-status" aria-live="polite"></div>
+            <div class="bonus-list-card rebate-reward-card">
+                <div class="bonus-list-icon">🎁</div>
+                <div class="bonus-list-copy"><strong>Rebate Bonus</strong><small>Claim available rebate rewards</small><div id="rebateRewardStatus" class="avatar-reward-status bonus-hidden-status" aria-live="polite"></div></div>
+                <button type="button" class="bonus-list-action" id="btnRebateReward" onclick="claimCampaignBonus('rebate')">CHECK</button>
+            </div>
+            <div class="bonus-section-heading"><h3>👑 VIP LEVEL REWARDS</h3><span>V0 – V4</span></div>
+<div class="info-box bonus-vip-panel">
+                <div style="font-size:36px;margin-bottom:8px;text-align:center;">👑</div>
+                <h3 style="color:#f5c542;margin-bottom:8px;text-align:center;">VIP Level Rewards</h3>
+                <p style="font-size:12px;color:#aaa;line-height:1.5;margin-bottom:14px;text-align:center;">
+                    Select a VIP level to request its reward. The server checks your eligibility.
+                </p>
+                <div id="vipRewardLevel" style="font-size:13px;color:#f5c542;margin-bottom:12px;text-align:center;">Your VIP Level: —</div>
+                <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:9px;">
+                    <div style="background:rgba(255,255,255,.06);border:1px solid rgba(245,190,60,.25);border-radius:10px;padding:14px;text-align:center;">
+                        <b>VIP V0</b>
+                        <div style="color:#f5c542;font-weight:800;margin:7px 0;">₹0 Bonus</div>
+                        <div style="font-size:12px;color:#bbb;">Spin × 0</div>
+                        <button type="button" class="btn-action vip-tier-claim" data-vip-level="0" onclick="claimVipReward(0)" style="margin-top:10px;width:100%;">CLAIM VIP 0 BONUS</button>
+                    </div>
+                </div>
+                <div id="vipRewardStatus" class="avatar-reward-status" aria-live="polite" style="text-align:center;margin-top:12px;"></div>
             </div>
             <div class="info-box rebet-reward-card">
                 <div class="avatar-reward-icon">🎯</div>
@@ -995,6 +1088,7 @@
                 fetchTransactionHistory(true);
             }
             if (pageId === 'deposit') fetchDepositChannels();
+            if (pageId === 'bonus') fetchDailyCheckinInfo();
         }
 
         // --- TOAST ---
@@ -1005,8 +1099,200 @@
             setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
         }
 
-        // --- DAILY CHECK-IN BONUS ---
+        // --- VIP REWARD ---
+        let currentVipLevel = 0;
+        let vipRewardBusy = false;
+
+        async function claimVipReward(requestedLevel) {
+            if (vipRewardBusy) return;
+            if (!authToken) return showToast("Please login first", "error");
+
+            const selectedLevel = Number(requestedLevel);
+            if (selectedLevel !== 0) {
+                return showToast("Only VIP Level 0 bonus is available here.", "error");
+            }
+
+            const status = document.getElementById("vipRewardStatus");
+            const buttons = Array.from(document.querySelectorAll(".vip-tier-claim"));
+            vipRewardBusy = true;
+            buttons.forEach(button => {
+                button.disabled = true;
+                if (Number(button.dataset.vipLevel) === selectedLevel) button.textContent = "CLAIMING...";
+            });
+            status.textContent = "";
+
+            try {
+                const response = await fetch(`${AUTH_API_BASE}/hall/api/finance/v1/vip/award`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json, text/plain, */*",
+                        "Authorization": authToken,
+                        "Token": authToken,
+                        "token": authToken
+                    },
+                    // Exact request verified in DevTools: { "vipLevel": 0 }
+                    body: JSON.stringify({ vipLevel: 0 })
+                });
+
+                const result = await response.json();
+                if (!response.ok || Number(result?.code) !== 0) {
+                    throw new Error(result?.msg || `VIP V${selectedLevel} claim failed (${response.status})`);
+                }
+
+                const reward = result.data || {};
+                const amount = reward.prizeNum ?? reward.prizeAmount ?? reward.awardNum ?? reward.amount;
+                const spinCount = reward.spinNum ?? reward.freeSpin ?? reward.spinCount;
+                let successText = `VIP V${selectedLevel} claim request successful.`;
+                if (amount != null) successText += ` Reward: ₹${amount}.`;
+                if (spinCount != null) successText += ` Spins: ${spinCount}.`;
+                status.textContent = successText;
+                status.style.color = "#22c55e";
+                showToast(`VIP V${selectedLevel} claim successful`, "success");
+                await fetchProfile();
+            } catch (error) {
+                console.error("VIP reward claim error:", error);
+                status.textContent = error.message || "Unable to claim VIP reward.";
+                status.style.color = "#ef4444";
+                showToast(status.textContent, "error");
+            } finally {
+                vipRewardBusy = false;
+                buttons.forEach(button => {
+                    button.disabled = false;
+                    button.textContent = `CLAIM V${button.dataset.vipLevel}`;
+                });
+            }
+        }
+
+        // --- LUCKY FREE SPIN DAILY REWARD ---
+        let luckyFreeSpinBusy = false;
+
+        function currentLuckySpinTimeKey() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, "0");
+            const dd = String(now.getDate()).padStart(2, "0");
+            return `D${yyyy}-${mm}-${dd}`;
+        }
+
+        async function claimLuckyFreeSpin() {
+            if (luckyFreeSpinBusy) return;
+            if (!authToken) return showToast("Please login first", "error");
+
+            const button = document.getElementById("btnLuckyFreeSpin");
+            const status = document.getElementById("luckyFreeSpinStatus");
+            const info = document.getElementById("luckyFreeSpinInfo");
+            if (!button || !status) return;
+
+            luckyFreeSpinBusy = true;
+            button.disabled = true;
+            button.textContent = "CLAIMING...";
+            status.textContent = "";
+
+            try {
+                const response = await fetch(`${AUTH_API_BASE}/hall/api/act/v1/award/get`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json, text/plain, */*",
+                        "Authorization": authToken,
+                        "Token": authToken,
+                        "token": authToken
+                    },
+                    body: JSON.stringify({
+                        actID: 10003,
+                        actKey: "10003-loginSpin",
+                        timeKey: currentLuckySpinTimeKey()
+                    })
+                });
+
+                const raw = await response.json();
+                const result = Array.isArray(raw) ? raw[0] : raw;
+                if (!response.ok || Number(result?.code) !== 0) {
+                    throw new Error(result?.msg || `Lucky free spin claim failed (${response.status})`);
+                }
+
+                const prize = result.data || {};
+                const prizeNum = prize.prizeNum;
+                const prizeType = prize.prizeType || "spin";
+                status.textContent = prizeNum != null
+                    ? `Lucky free spin claimed successfully: ${prizeNum} ${prizeType}.`
+                    : "Lucky free spin claim request successful.";
+                status.style.color = "#22c55e";
+                if (info) info.textContent = prizeNum != null
+                    ? `Reward received: ${prizeNum} ${prizeType}`
+                    : "Claim response received from server.";
+                button.textContent = "CLAIM REQUEST SUCCESSFUL";
+                showToast(status.textContent, "success");
+                if (typeof fetchProfile === "function") await fetchProfile();
+                await fetchFreeSpinCount();
+            } catch (error) {
+                status.textContent = error.message || "Unable to claim lucky free spin.";
+                status.style.color = "#ef4444";
+                button.textContent = "TRY AGAIN";
+                button.disabled = false;
+                showToast(status.textContent, "error");
+            } finally {
+                luckyFreeSpinBusy = false;
+            }
+        }
+
+        // --- DAILY CHECK-IN REWARD ---
         let dailyRewardBusy = false;
+        let dailyCheckinInfo = null;
+
+        async function fetchDailyCheckinInfo() {
+            const button = document.getElementById("btnDailyReward");
+            const eligibility = document.getElementById("dailyRewardEligibility");
+            if (!authToken || !button || !eligibility) return;
+
+            try {
+                const response = await fetch(`${AUTH_API_BASE}/hall/api/act/v1/activity/list`, {
+                    method: "GET",
+                    headers: {
+                        "Accept": "application/json",
+                        "Authorization": authToken,
+                        "Token": authToken,
+                        "token": authToken
+                    },
+                    cache: "no-store"
+                });
+                const raw = await response.json();
+                const result = Array.isArray(raw) ? raw[0] : raw;
+                if (!response.ok || Number(result?.code) !== 0) {
+                    throw new Error(result?.msg || `Daily reward status failed (${response.status})`);
+                }
+
+                const checkin = result?.data?.dailyRewards?.checkin;
+                if (!checkin || !checkin.actKey || !checkin.timeKey) {
+                    throw new Error("Daily check-in reward details are not available from the server.");
+                }
+                dailyCheckinInfo = checkin;
+
+                if (Number(checkin.status) === 1) {
+                    eligibility.textContent = `Available: ${checkin.awardNum ?? "—"} ${checkin.awardType || "reward"}`;
+                    eligibility.style.color = "#22c55e";
+                    button.disabled = false;
+                    button.textContent = "CLAIM DAILY BONUS";
+                } else if (Number(checkin.status) === 2) {
+                    eligibility.textContent = "Today's check-in reward has already been claimed.";
+                    eligibility.style.color = "#9ca3af";
+                    button.disabled = true;
+                    button.textContent = "DAILY BONUS CLAIMED";
+                } else {
+                    eligibility.textContent = "Daily check-in reward is not available yet.";
+                    eligibility.style.color = "#f59e0b";
+                    button.disabled = true;
+                    button.textContent = "BONUS NOT AVAILABLE";
+                }
+            } catch (error) {
+                dailyCheckinInfo = null;
+                eligibility.textContent = error.message || "Could not load daily reward status.";
+                eligibility.style.color = "#ef4444";
+                button.disabled = false;
+                button.textContent = "RETRY STATUS";
+            }
+        }
 
         async function claimDailyReward() {
             if (dailyRewardBusy) return;
@@ -1016,65 +1302,77 @@
             const status = document.getElementById("dailyRewardStatus");
             dailyRewardBusy = true;
             button.disabled = true;
-            button.textContent = "CLAIMING...";
+            button.textContent = "CHECKING...";
 
             try {
+                // Always use the current eligibility and timeKey supplied by the server.
+                await fetchDailyCheckinInfo();
+                const checkin = dailyCheckinInfo;
+                if (!checkin || Number(checkin.status) !== 1) {
+                    throw new Error("Daily check-in reward is not currently claimable.");
+                }
+
+                button.textContent = "CLAIMING...";
                 const response = await fetch(`${AUTH_API_BASE}/hall/api/act/v1/award/get`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
                         "Authorization": authToken,
-                        "Token": authToken
+                        "Token": authToken,
+                        "token": authToken
                     },
                     body: JSON.stringify({
-                        actID: 10003,
-                        actKey: "10003-loginSpin",
-                        timeKey: (() => {
-                            const now = new Date();
-                            const yyyy = now.getFullYear();
-                            const mm = String(now.getMonth() + 1).padStart(2, "0");
-                            const dd = String(now.getDate()).padStart(2, "0");
-                            return `D${yyyy}-${mm}-${dd}`;
-                        })()
+                        actID: Number(checkin.actID || 10003),
+                        actKey: checkin.actKey,
+                        timeKey: checkin.timeKey
                     })
                 });
 
                 const raw = await response.json();
                 const result = Array.isArray(raw) ? raw[0] : raw;
                 if (!response.ok || Number(result?.code) !== 0) {
-                    throw new Error(result?.msg || `Daily bonus claim failed (${response.status})`);
+                    throw new Error(result?.msg || `Daily reward claim failed (${response.status})`);
                 }
 
-                const prize = result.data || {};
-                const amount = prize.prizeNum != null
-                    ? `${prize.prizeNum} ${prize.prizeType || "reward"}`
-                    : "Reward claimed";
-                status.textContent = `Daily spin bonus claimed successfully: ${amount}`;
-                showToast(`Daily spin bonus claimed: ${amount}`, "success");
-                button.textContent = "DAILY SPIN BONUS CLAIMED";
-                if (typeof fetchProfile === "function") fetchProfile();
+                const prize = result?.data;
+                const prizeNum = Number(prize?.prizeNum);
+                if (!prize || !Number.isFinite(prizeNum) || prizeNum <= 0) {
+                    throw new Error(result?.msg || "Server did not confirm a reward amount. Refresh status before trying again.");
+                }
+
+                const rewardText = `${prizeNum} ${prize.prizeType || checkin.awardType || "reward"}`;
+                status.textContent = `Daily reward claimed successfully: ${rewardText}`;
+                showToast(`Daily reward claimed: ${rewardText}`, "success");
+                button.textContent = "CLAIMED";
+                if (typeof fetchProfile === "function") await fetchProfile();
+                await fetchDailyCheckinInfo();
             } catch (error) {
-                status.textContent = error.message || "Unable to claim daily bonus.";
+                status.textContent = error.message || "Unable to claim daily reward.";
                 showToast(status.textContent, "error");
                 button.textContent = "TRY AGAIN";
+                button.disabled = false;
             } finally {
                 dailyRewardBusy = false;
-                button.disabled = false;
             }
         }
 
-        // --- FREE SPIN AVAILABILITY ---
+        // --- FREE SPIN AVAILABILITY (verified game info endpoint) ---
         let freeSpinCount = null;
+        let freeSpinInfoRequestBusy = false;
 
         async function fetchFreeSpinCount() {
-            if (!authToken) return;
+            if (!authToken || freeSpinInfoRequestBusy) return;
+
             const countLabel = document.getElementById("dailyFreeSpinCount");
             const spinButton = document.getElementById("btnDailyDraw");
-            if (!countLabel || !spinButton) return;
+            const bonusCountLabel = document.getElementById("luckyFreeSpinInfo");
+            if (!countLabel && !spinButton && !bonusCountLabel) return;
 
+            freeSpinInfoRequestBusy = true;
             try {
-                const response = await fetch(`${AUTH_API_BASE}/hall/api/usr/v1/msg/unread/count`, {
+                // Match the working authenticated profile GET request headers.
+                const response = await fetch(`${AUTH_API_BASE}/game/api/lw/v1/info`, {
                     method: "GET",
                     headers: {
                         "Accept": "application/json",
@@ -1083,25 +1381,53 @@
                     },
                     cache: "no-store"
                 });
-                const result = await response.json();
-                if (!response.ok || Number(result?.code) !== 0) {
-                    throw new Error(result?.msg || `Free spin count failed (${response.status})`);
+
+                const responseText = await response.text();
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch {
+                    throw new Error(`Free spin API returned non-JSON data (HTTP ${response.status})`);
                 }
 
-                const count = Number(result?.data?.spinAwardCount ?? 0);
-                freeSpinCount = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
-                countLabel.textContent = `Free Spins Available: ${freeSpinCount}`;
-                spinButton.disabled = freeSpinCount < 1 || dailyDrawBusy;
-                if (freeSpinCount < 1 && !dailyDrawBusy) {
-                    spinButton.textContent = "NO FREE SPINS";
-                } else if (!dailyDrawBusy && spinButton.textContent === "NO FREE SPINS") {
-                    spinButton.textContent = "SPIN NOW";
+                if (!response.ok) {
+                    throw new Error(result?.msg || `Free spin API HTTP ${response.status}`);
+                }
+                if (Number(result?.code) !== 0 || !result?.data ||
+                    result.data.freeCount === undefined || result.data.freeCount === null) {
+                    throw new Error(result?.msg || "API response does not contain data.freeCount");
+                }
+
+                const count = Number(result.data.freeCount);
+                if (!Number.isFinite(count) || count < 0) {
+                    throw new Error("API returned an invalid freeCount value");
+                }
+
+                freeSpinCount = Math.floor(count);
+                const displayText = `Free Spins Available: ${freeSpinCount}`;
+
+                if (countLabel) countLabel.textContent = displayText;
+                if (bonusCountLabel) {
+                    bonusCountLabel.textContent = `Free spins available: ${freeSpinCount}`;
+                    bonusCountLabel.style.color = freeSpinCount > 0 ? "#70e3c3" : "#a9c2d0";
+                }
+                if (spinButton) {
+                    spinButton.disabled = freeSpinCount < 1 || dailyDrawBusy;
+                    if (freeSpinCount < 1 && !dailyDrawBusy) {
+                        spinButton.textContent = "NO FREE SPINS";
+                    } else if (!dailyDrawBusy) {
+                        spinButton.textContent = "SPIN NOW";
+                    }
                 }
             } catch (error) {
-                countLabel.textContent = "Free Spins Available: unavailable";
-                // Keep the button usable if the count endpoint is temporarily unavailable.
-                if (!dailyDrawBusy) spinButton.disabled = false;
-                console.error("Free spin count error:", error);
+                // Keep the last known count visible rather than replacing it with a misleading value.
+                if (freeSpinCount === null) {
+                    if (countLabel) countLabel.textContent = "Free Spins Available: retrying…";
+                    if (bonusCountLabel) bonusCountLabel.textContent = "Free spins: reconnecting…";
+                }
+                console.error("Free spin count API error:", error);
+            } finally {
+                freeSpinInfoRequestBusy = false;
             }
         }
 
@@ -1752,7 +2078,13 @@
                         wageringValue == null ? "—" : money(wageringValue);
 
                     document.getElementById('r_inv').innerText = u.inviteCode || '---';
+                    const bonusInviteCode = document.getElementById('bonusInviteCodeDisplay');
+                    if (bonusInviteCode) bonusInviteCode.innerText = u.inviteCode || '---';
                     document.getElementById('b_bal').innerText = money(u.bonusBalance || 0);
+                    const vipValue = u.vipLevel ?? u.vip ?? 0;
+                    currentVipLevel = Number.isFinite(Number(vipValue)) ? Number(vipValue) : 0;
+                    const vipLabel = document.getElementById('vipRewardLevel');
+                    if (vipLabel) vipLabel.innerText = `Your VIP Level: V${currentVipLevel}`;
                 }
                 fetchFreeSpinCount();
             } catch (error) {
@@ -1765,6 +2097,13 @@
             window.__profileRefreshTimer = window.setInterval(() => {
                 if (authToken && !document.hidden) fetchProfile();
             }, 5000);
+        }
+
+        // Refresh free-spin availability every 3 seconds while logged in.
+        if (!window.__freeSpinRefreshTimer) {
+            window.__freeSpinRefreshTimer = window.setInterval(() => {
+                if (authToken && !document.hidden && !dailyDrawBusy) fetchFreeSpinCount();
+            }, 3000);
         }
 
         // --- GAME LAUNCH ---
@@ -2797,16 +3136,49 @@
 
             referralBonusBusy = true;
             button.disabled = true;
-            button.textContent = "CLAIMING...";
+            button.textContent = "CHECKING...";
+            status.textContent = "Checking referral reward availability...";
 
             try {
+                // The activity list is the source of truth for whether a referral
+                // reward is currently claimable. Do not treat code:0 alone as a payout.
+                const activityResponse = await fetch(`${AUTH_API_BASE}/hall/api/act/v1/activity/list`, {
+                    method: "GET",
+                    headers: {
+                        "Accept": "application/json",
+                        "Authorization": authToken,
+                        "Token": authToken,
+                        "token": authToken
+                    },
+                    cache: "no-store"
+                });
+                const activityRaw = await activityResponse.json();
+                const activityResult = Array.isArray(activityRaw) ? activityRaw[0] : activityRaw;
+                if (!activityResponse.ok || Number(activityResult?.code) !== 0) {
+                    throw new Error(activityResult?.msg || `Could not check referral status (${activityResponse.status})`);
+                }
+
+                const inviteItems = activityResult?.data?.invite?.content;
+                if (!Array.isArray(inviteItems) || inviteItems.length === 0) {
+                    throw new Error("Referral reward status is unavailable. Please refresh and try again.");
+                }
+                const claimable = inviteItems.some(item => Number(item?.status) === 1);
+                if (!claimable) {
+                    status.textContent = "No referral reward is currently available to claim.";
+                    showToast("No claimable referral reward yet", "error");
+                    button.textContent = "NOT AVAILABLE YET";
+                    return;
+                }
+
+                button.textContent = "CLAIMING...";
                 const response = await fetch(`${AUTH_API_BASE}/hall/api/act/v1/award/get`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
                         "Authorization": authToken,
-                        "Token": authToken
+                        "Token": authToken,
+                        "token": authToken
                     },
                     body: JSON.stringify({
                         actID: 10202,
@@ -2821,15 +3193,32 @@
                     throw new Error(result?.msg || `Referral bonus claim failed (${response.status})`);
                 }
 
-                const prize = result.data || {};
-                const rewardText = prize.prizeNum != null
-                    ? `${prize.prizeNum} ${prize.prizeType || "reward"}`
-                    : "Reward claimed";
+                const prize = result?.data;
+                const prizeNum = Number(prize?.prizeNum || 0);
+                if (!prize || !Number.isFinite(prizeNum) || prizeNum <= 0) {
+                    throw new Error(result?.msg || "The server did not confirm a bonus payout. Refresh referral status and try again later.");
+                }
 
+                const rewardText = `${prizeNum} ${prize.prizeType || "reward"}`;
                 status.textContent = `Referral bonus claimed successfully: ${rewardText}`;
                 showToast(`Referral bonus claimed: ${rewardText}`, "success");
                 button.textContent = "REFERRAL BONUS CLAIMED";
+
                 if (typeof fetchProfile === "function") await fetchProfile();
+                // Re-read server-side claim status so the button reflects the real state.
+                try {
+                    const verifyResponse = await fetch(`${AUTH_API_BASE}/hall/api/act/v1/activity/list`, {
+                        method: "GET",
+                        headers: { "Accept": "application/json", "Authorization": authToken, "Token": authToken, "token": authToken },
+                        cache: "no-store"
+                    });
+                    const verifyRaw = await verifyResponse.json();
+                    const verifyResult = Array.isArray(verifyRaw) ? verifyRaw[0] : verifyRaw;
+                    const stillClaimable = verifyResult?.data?.invite?.content?.some(item => Number(item?.status) === 1);
+                    if (verifyResponse.ok && Number(verifyResult?.code) === 0 && stillClaimable) {
+                        button.textContent = "CLAIM NEXT AVAILABLE BONUS";
+                    }
+                } catch (_) { /* payout was confirmed; status refresh can be retried later */ }
             } catch (error) {
                 status.textContent = error.message || "Unable to claim referral bonus.";
                 showToast(status.textContent, "error");
