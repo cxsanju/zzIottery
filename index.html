@@ -1012,6 +1012,8 @@
             </div>
         </div>
         <iframe id="gameFrame" title="Game" src="about:blank" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen style="width:100%;height:calc(100% - 48px);border:0;background:#000;"></iframe>
+        <!-- Free Bet only: masks the provider's top AA GAME splash area -->
+        <div id="freeBetTopBlackMask" aria-hidden="true" style="display:none;position:absolute;z-index:2;top:48px;left:0;width:100%;height:34vh;max-height:310px;min-height:220px;background:#000;pointer-events:none;"></div>
     </div>
 
 
@@ -2154,6 +2156,10 @@
 
                 currentGameUrl = parsed.href;
                 document.getElementById("gameWindowTitle").innerText = gameTitle;
+                const freeBetMask = document.getElementById("freeBetTopBlackMask");
+                if (freeBetMask) {
+                    freeBetMask.style.display = (gameCode === "grid-escape") ? "block" : "none";
+                }
                 document.getElementById("gameFrame").src = currentGameUrl;
                 document.getElementById("gameOverlay").style.display = "block";
             } catch (error) {
@@ -2178,6 +2184,8 @@
             const frame = document.getElementById("gameFrame");
             if (frame) frame.src = "about:blank";
             if (overlay) overlay.style.display = "none";
+            const freeBetMask = document.getElementById("freeBetTopBlackMask");
+            if (freeBetMask) freeBetMask.style.display = "none";
             currentGameUrl = "";
         }
 
