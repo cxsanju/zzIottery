@@ -746,8 +746,8 @@
                     <div class="card-icon">🎰</div><div class="card-title">Speed Roulette</div><div class="card-subtitle">Play Now</div>
                     <button class="card-btn" type="button">Play Now ▶</button>
                 </div>
-                <div class="card card-games" onclick="launchGame('grid-escape', 'Free Bet', this)">
-                    <div class="card-icon">🎁</div><div class="card-title">Free Bet</div><div class="card-subtitle">Play Now</div>
+                <div class="card card-games" onclick="launchGame('grid-escape', 'Roulate vip', this)">
+                    <div class="card-icon"><img src="data:image/webp;base64,UklGRn4DAABXRUJQVlA4WAoAAAAgAAAAXwAAKQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggkAEAANAKAJ0BKmAAKgA+bTCURaQjIhgNVHBABsSgDSZBepN5xhEeZ4/Y73Abxf6G/7Gda4RFBrxvRNw9sP5Zy/fDpqEY1xksEWdPcBnh6wmXveiunKiAxf4DmhzfqqesTLgAAP77aJeUjc64qtpc+26GyeFzaz1y/m6//fGiKtLvglzrPLdXDMNoMBTFQBz7zqUhtlHQKE+gxg7DomH+RfFWhrkPb/oOKWmHkN7Kl/SUZgeo3ZLdHH9vCzfESKz0p8vlBaahM6UNC57tT8T6sYzSrHPQEnp6vmL9YyWqfxdQP2IoSIFWBhoc1dFIDg/FWPI92UMEIPc559mJPzCSwsIyIfFYOo7dBc4nk3TO0Gu3+mm8a8B2/dj9YGPR/mSm5FzXHmrGMSgKsOzSn275s/ngxnEppGxvVr30FPUqWyTQ4BYAocmF8UxKRLMGz9u/19EU/avpQLg/ga5u8dKU9JW+DiAsFS/o5O5271XqoWNSBBqb3t//3HtG9wzwoyCrlZw+mBp+SVkv6i/wAN/MrgAAAAA=" alt="Roulate vip logo" style="width:58px;height:42px;object-fit:contain;display:block;border-radius:6px;"></div><div class="card-title">Roulate vip</div><div class="card-subtitle">Play Now</div>
                     <button class="card-btn" type="button">Play Now ▶</button>
                 </div>
             </div>
@@ -1007,13 +1007,15 @@
         <div style="height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#150f22;border-bottom:1px solid #3a1c6b;">
             <strong id="gameWindowTitle" style="color:#fff;font-size:14px;">Game</strong>
             <div style="display:flex;gap:8px;">
-                <button type="button" onclick="openGameExternally()" style="border:1px solid #b482f5;background:transparent;color:#fff;border-radius:7px;padding:6px 10px;">Open</button>
                 <button type="button" onclick="closeGame()" style="border:0;background:#ff5252;color:#fff;border-radius:7px;padding:6px 12px;font-size:18px;font-weight:800;">×</button>
             </div>
         </div>
         <iframe id="gameFrame" title="Game" src="about:blank" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen style="width:100%;height:calc(100% - 48px);border:0;background:#000;"></iframe>
-        <!-- Free Bet only: masks the provider's top AA GAME splash area -->
-        <div id="freeBetTopBlackMask" aria-hidden="true" style="display:none;position:absolute;z-index:2;top:48px;left:0;width:100%;height:34vh;max-height:310px;min-height:220px;background:#000;pointer-events:none;"></div>
+        <!-- Free Bet only: masks the provider's top and bottom areas -->
+        <div id="freeBetTopBlackMask" aria-hidden="true" onclick="freeBetTapToReveal()" style="display:none;position:absolute;z-index:3;top:48px;left:0;width:100%;height:34vh;max-height:310px;min-height:220px;background:#000;pointer-events:auto;cursor:pointer;"></div>
+        <div id="freeBetTapAnywhere" aria-hidden="true" style="display:none;pointer-events:none;"></div>
+        <!-- Hides the bottom Leaderboard / Records / Rules / Share bar in Free Bet -->
+        <div id="freeBetBottomBlackMask" aria-hidden="true" style="display:none;position:absolute;z-index:3;bottom:0;left:0;width:100%;height:64px;background:#000;pointer-events:auto;touch-action:none;"></div>
     </div>
 
 
@@ -2116,6 +2118,20 @@
         let currentGameUrl = "";
         let gameLaunchBusy = false;
 
+        function freeBetTapToReveal() {
+            const tapLayer = document.getElementById("freeBetTapAnywhere");
+            const topMask = document.getElementById("freeBetTopBlackMask");
+            if (!topMask || topMask.style.display === "none") return;
+
+            const clicks = Number(tapLayer?.dataset.clickCount || "0") + 1;
+            if (tapLayer) tapLayer.dataset.clickCount = String(clicks);
+
+            if (clicks >= 4) {
+                topMask.style.display = "none";
+                if (tapLayer) tapLayer.style.display = "none";
+            }
+        }
+
         async function launchGame(gameCode, gameTitle, cardElement) {
             if (gameLaunchBusy) return;
             if (!authToken) return showToast("Please login first", "error");
@@ -2156,10 +2172,14 @@
 
                 currentGameUrl = parsed.href;
                 document.getElementById("gameWindowTitle").innerText = gameTitle;
+                const isFreeBet = (gameCode === "grid-escape");
                 const freeBetMask = document.getElementById("freeBetTopBlackMask");
-                if (freeBetMask) {
-                    freeBetMask.style.display = (gameCode === "grid-escape") ? "block" : "none";
-                }
+                const freeBetTapAnywhere = document.getElementById("freeBetTapAnywhere");
+                const freeBetBottomMask = document.getElementById("freeBetBottomBlackMask");
+                if (freeBetMask) freeBetMask.style.display = isFreeBet ? "block" : "none";
+                if (freeBetTapAnywhere) freeBetTapAnywhere.style.display = isFreeBet ? "block" : "none";
+                if (freeBetTapAnywhere) freeBetTapAnywhere.dataset.clickCount = "0";
+                if (freeBetBottomMask) freeBetBottomMask.style.display = isFreeBet ? "block" : "none";
                 document.getElementById("gameFrame").src = currentGameUrl;
                 document.getElementById("gameOverlay").style.display = "block";
             } catch (error) {
@@ -2185,7 +2205,11 @@
             if (frame) frame.src = "about:blank";
             if (overlay) overlay.style.display = "none";
             const freeBetMask = document.getElementById("freeBetTopBlackMask");
+            const freeBetTapAnywhere = document.getElementById("freeBetTapAnywhere");
+            const freeBetBottomMask = document.getElementById("freeBetBottomBlackMask");
             if (freeBetMask) freeBetMask.style.display = "none";
+            if (freeBetTapAnywhere) freeBetTapAnywhere.style.display = "none";
+            if (freeBetBottomMask) freeBetBottomMask.style.display = "none";
             currentGameUrl = "";
         }
 
