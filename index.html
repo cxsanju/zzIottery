@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neon Lottery Dashboard</title>
+    <title>ZZ Lottery — By Sanju</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
 
@@ -377,15 +377,102 @@
         .signup-change-btn { color:#6d6075; background:#f0edf3; }
         .signup-confirm-btn { color:#fff; background:linear-gradient(100deg,#6410ed,#f00091); }
         .signup-confirm-btn:disabled { opacity:.6; cursor:wait; }
-        /* --- TOAST --- */
+        /* --- PREMIUM COLORFUL TOAST POPUP --- */
         #toast {
-            visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center;
-            border-radius: 8px; padding: 16px; position: fixed; z-index: 1000; bottom: 30px; left: 50%;
-            transform: translateX(-50%); font-size: 15px; opacity: 0; transition: opacity 0.3s, bottom 0.3s; font-weight: 600;
+            visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: max-content;
+            max-width: min( calc(100vw - 32px), 420px );
+            min-width: 190px;
+            box-sizing: border-box;
+            position: fixed;
+            z-index: 3000;
+            left: 50%;
+            bottom: 24px;
+            transform: translate(-50%, 18px) scale(.96);
+            padding: 13px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,.34);
+            color: #fff;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.35;
+            font-weight: 800;
+            letter-spacing: .2px;
+            opacity: 0;
+            pointer-events: none;
+            background: linear-gradient(110deg, #08b86a 0%, #00d6a0 48%, #20c7e8 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,.38), 0 0 22px rgba(0,220,170,.32), inset 0 1px 0 rgba(255,255,255,.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: opacity .25s ease, transform .25s ease, bottom .25s ease;
+            overflow-wrap: anywhere;
         }
-        #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
-        #toast.success { background-color: var(--neon-green); color: #000; }
-        #toast.error { background-color: #ff5252; }
+        #toast::before {
+            content: "✓";
+            flex: 0 0 22px;
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #08764c;
+            background: rgba(255,255,255,.96);
+            font-size: 14px;
+            font-weight: 900;
+            box-shadow: 0 2px 8px rgba(0,0,0,.18);
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 34px;
+            transform: translate(-50%, 0) scale(1);
+            animation: toastGlowIn .35s cubic-bezier(.2,.8,.2,1);
+        }
+        #toast.success {
+            color: #fff;
+            background: linear-gradient(110deg, #079b61 0%, #00c98b 52%, #12b9c8 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,.38), 0 0 24px rgba(0,220,160,.3), inset 0 1px 0 rgba(255,255,255,.32);
+        }
+        #toast.error {
+            color: #fff;
+            background: linear-gradient(110deg, #bd174e 0%, #f04462 52%, #ff8154 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,.38), 0 0 24px rgba(255,55,100,.28), inset 0 1px 0 rgba(255,255,255,.3);
+        }
+        #toast.error::before {
+            content: "!";
+            color: #c21b4e;
+        }
+        #toast.warning {
+            color: #281500;
+            background: linear-gradient(110deg, #ffd23f 0%, #ffad18 55%, #ff8b35 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,.38), 0 0 24px rgba(255,180,30,.3), inset 0 1px 0 rgba(255,255,255,.42);
+        }
+        #toast.warning::before {
+            content: "!";
+            color: #a65a00;
+        }
+        #toast.info {
+            color: #fff;
+            background: linear-gradient(110deg, #4936c9 0%, #7651ed 55%, #159bd8 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,.38), 0 0 24px rgba(115,85,240,.32), inset 0 1px 0 rgba(255,255,255,.3);
+        }
+        #toast.info::before {
+            content: "i";
+            color: #5741ce;
+        }
+        @keyframes toastGlowIn {
+            0% { filter: brightness(.8); }
+            55% { filter: brightness(1.18); }
+            100% { filter: brightness(1); }
+        }
+        @media (max-width: 380px) {
+            #toast { min-width: 0; padding: 12px 16px; font-size: 13px; border-radius: 14px; }
+        }
 
 
         /* --- CUSTOM LOGOUT CONFIRMATION --- */
@@ -448,13 +535,21 @@
             font-weight: 800;
         }
         .daily-reward-card .daily-draw-button {
-            margin-top:10px;
+            display:inline-block;
+            width:auto;
+            min-width:0;
+            padding:7px 10px;
+            margin-top:8px;
+            border:0;
+            border-radius:7px;
             background:linear-gradient(100deg,#f59e0b,#ef4444);
             color:#fff;
+            font-size:10px;
             font-weight:900;
-            box-shadow:0 5px 16px rgba(239,68,68,.2);
+            cursor:pointer;
+            box-shadow:none;
         }
-        .daily-reward-card .btn-action:disabled { opacity:.65; cursor:not-allowed; }
+        .daily-reward-card .daily-draw-button:disabled { opacity:.55; cursor:not-allowed; }
         .betcomp-reward-card, .rebate-reward-card { margin-top:14px; text-align:center; border:1px solid rgba(100,170,255,.30); }
         .betcomp-reward-card h3, .rebate-reward-card h3 { color:#fff; margin:0 0 8px; font-size:18px; }
         .betcomp-reward-card p, .rebate-reward-card p { color:#aaa; font-size:12px; line-height:1.55; margin:0 0 14px; }
@@ -531,67 +626,248 @@
         #page-bonus .bonus-list-action { min-width:72px;padding:7px 8px; }
     }
 
+
+
+        /* ZZ LOTTERY premium gold authentication screens */
+        #loginScreen {
+            overflow-y:auto; flex-direction:column; justify-content:flex-start;
+            gap:0; padding:8px 12px 18px;
+            background:radial-gradient(ellipse at 50% 0%,#3b075b 0%,#210039 48%,#160022 100%);
+            color:#fff;
+        }
+        .login-brand { width:100%; max-width:480px; text-align:center; margin:0 auto 12px; padding:2px 0 0; line-height:1; }
+        .brand-crown { color:#ffd21a; font-size:34px; height:34px; line-height:34px; text-shadow:0 2px 8px #8d5900; }
+        .brand-main { font-size:clamp(30px,7vw,48px); font-weight:1000; font-style:italic; letter-spacing:-2px; text-shadow:0 3px 3px #0008; white-space:nowrap; }
+        .brand-main span { color:#ffd21a; }
+        .brand-sub { display:flex; justify-content:center; align-items:center; gap:12px; margin-top:2px; font-size:clamp(15px,3.5vw,22px); font-weight:900; letter-spacing:5px; }
+        .brand-sub i { display:block; width:45px; height:5px; border-radius:5px; background:#ffd21a; }
+        #loginScreen .login-box {
+            position:relative; width:100%; max-width:480px; padding:82px 22px 20px;
+            border:4px solid #ffca05; border-radius:28px;
+            background:linear-gradient(145deg,#160c00,#211000 65%,#160b00);
+            box-shadow:0 0 18px #ffc40055,inset 0 0 22px #ffb90012;
+        }
+        #loginScreen .login-box h2 { color:#fff; text-align:center; font-size:clamp(32px,7vw,44px); margin:0 0 6px; font-weight:800; }
+        #loginScreen .auth-subtitle { color:#fff; text-align:center; font-size:clamp(13px,3vw,16px); margin:0 0 22px; line-height:1.4; }
+        #loginScreen .otp-login-switch { position:absolute; top:16px; right:18px; border:0; border-radius:40px; padding:10px 17px; background:linear-gradient(180deg,#ffe22b,#f5ae00); color:#1b1000; font-size:15px; font-weight:900; cursor:pointer; box-shadow:0 3px 0 #a56b00; }
+        #loginScreen .signup-close { display:none; position:absolute; top:22px; right:22px; width:48px; height:48px; border:0; border-radius:50%; background:#fff; color:#111; font-size:34px; line-height:1; cursor:pointer; }
+        #loginScreen .auth-label { display:block; margin:14px 0 8px; color:#fff; font-size:16px; font-weight:800; }
+        #loginScreen .auth-label b { color:#f33; }
+        #loginScreen .auth-label span { color:#ffd21a; }
+        #loginScreen .login-input {
+            display:block; width:100%; height:54px; margin:0 0 12px; padding:0 16px;
+            border:1px solid #eee; border-radius:18px; background:#fff; color:#211500;
+            font-size:16px; box-shadow:none;
+        }
+        #loginScreen .login-input::placeholder { color:#777; opacity:1; }
+        #loginScreen .login-phone-wrap .country-code { top:18px; left:16px; color:#555; font-size:15px; }
+        #loginScreen .login-phone-wrap .login-input { padding-left:62px; }
+        #loginScreen .login-submit {
+            height:56px; padding:10px; margin:20px 0 0; border:3px solid #ffe34a;
+            border-radius:40px; color:#fff; font-size:21px; font-weight:900;
+            background:linear-gradient(180deg,#f7c500 0%,#bd7800 100%);
+            box-shadow:0 5px 14px #ffc40030; text-shadow:0 2px 2px #633900;
+        }
+        #loginScreen .login-link { display:inline; margin:0; color:#ffdc20; font-size:18px; font-weight:800; text-decoration:underline; }
+        #loginScreen .auth-bottom { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; margin:20px -22px -20px; padding:16px 10px; border-top:2px solid #d99d00; color:#fff; font-size:15px; }
+        #loginScreen .login-panel { display:none; }
+        #loginScreen .login-panel.active { display:block; }
+        #loginScreen .otp-row { border:2px solid #ffca05; border-radius:16px; padding:5px 12px; background:#fff; }
+        #loginScreen .otp-row .login-input { color:#211500; background:#fff; }
+        #loginScreen .otp-send { color:#211500; background:linear-gradient(180deg,#ffe22b,#d89400); border-radius:12px; padding:12px 14px; font-size:15px; }
+        #loginScreen .signup-title { margin-top:0!important; }
+        #loginScreen .signup-subtitle { margin-bottom:28px; }
+        #loginScreen .signup-otp-card { margin-top:24px; padding:14px; border:3px solid #ffca05; border-radius:20px; }
+        #loginScreen .otp-card-title { font-size:20px; font-weight:800; margin-bottom:16px; }
+        #loginScreen .sms-choice { display:flex; align-items:center; gap:10px; background:#fff8df; color:#171000; border:3px solid #e6aa00; border-radius:15px; padding:13px; margin-bottom:14px; font-size:17px; }
+        #loginScreen .sms-choice-icon { color:#7114a5; font-size:22px; }
+        #loginScreen .sms-radio { margin-left:auto; color:#c28a00; font-size:22px; }
+        #loginScreen .signup-phone-row { display:flex; align-items:center; gap:6px; background:#fff; border-radius:15px; padding:5px 8px; }
+        #loginScreen .signup-phone-row .flag-code { flex-shrink:0; color:#211500; font-size:14px; font-weight:800; }
+        #loginScreen .signup-phone-row .login-input { min-width:0; height:52px; margin:0; padding:0 5px; border:0; border-radius:0; font-size:15px; }
+        #loginScreen .signup-send { flex-shrink:0; padding:12px 10px; font-size:14px; }
+        #loginScreen .signup-code { margin-top:12px; }
+        #loginScreen .login-credit { position:static; margin:18px auto 0; color:#e8c85d; }
+        #loginScreen .login-credit span { color:#ffd21a; }
+        #loginScreen #signupPanel.active ~ .unused { display:none; }
+        #loginScreen.signup-mode .login-box { padding-top:54px; }
+        #loginScreen.signup-mode .otp-login-switch { display:none; }
+        #loginScreen.signup-mode .signup-close { display:block; }
+        #loginScreen.signup-mode .login-box > #loginHeading { display:none; }
+        #loginScreen.signup-mode .signup-title { display:block; }
+        @media(max-width:420px) {
+            #loginScreen { padding:8px 8px 16px; }
+             .login-brand { margin-bottom:10px; }
+            #loginScreen .login-box { padding:72px 16px 18px; border-width:3px; border-radius:24px; }
+            #loginScreen.signup-mode .login-box { padding-top:52px; }
+            #loginScreen .otp-login-switch { top:12px; right:12px; padding:9px 13px; font-size:13px; }
+            #loginScreen .auth-bottom { margin-left:-16px; margin-right:-16px; margin-bottom:-18px; padding:14px 8px; }
+            #loginScreen .signup-phone-row .flag-code { font-size:12px; }
+            #loginScreen .signup-send { padding:10px 8px; font-size:12px; }
+        }
+
+/* ===== ZZ LOTTERY: FULL DASHBOARD COLOR REFRESH ===== */
+:root {
+  --bg-dark: #071a22;
+  --bg-card: #102a34;
+  --text-light: #f4fbfa;
+  --text-muted: #9bb8bb;
+  --neon-purple: #42d6c5;
+  --neon-pink: #e8bd72;
+  --neon-orange: #f2a65a;
+  --neon-blue: #58c9df;
+  --neon-green: #69d6a5;
+  --text-main: #f4fbfa;
+}
+body {
+  background: radial-gradient(ellipse at top, #153b45 0%, #091e28 48%, #06151e 100%) !important;
+  color: var(--text-light) !important;
+}
+.sidebar, .info-box, .auto-login-section, .card, .saved-bank-card,
+.txn-item, .quick-amounts .amount-btn, .channel-item {
+  background-color: #102a34 !important;
+  border-color: #28505a !important;
+}
+.sidebar-header, .top-bar {
+  background: linear-gradient(110deg, #123944, #17606a) !important;
+  border-color: #39717a !important;
+}
+.sidebar-header h3, .page-title { color: #f0c982 !important; }
+.sidebar-menu li:hover, .sidebar-menu li.active {
+  background: #1b4149 !important;
+  color: #ffffff !important;
+  border-left-color: #e8bd72 !important;
+}
+.sidebar-footer { border-color: #28505a !important; }
+.user-info svg { fill: #69d6d0 !important; }
+.balance-info, .balance-info svg { color: #f0c982 !important; fill: #f0c982 !important; }
+.al-badge, .txn-icon { background: #1b4149 !important; }
+.al-input-group input, .dash-form-group input, input, select, textarea {
+  background: #091f28 !important;
+  border-color: #35616a !important;
+  color: #f4fbfa !important;
+}
+input::placeholder, textarea::placeholder { color: #86a5aa !important; }
+input:focus, select:focus, textarea:focus {
+  border-color: #58c9df !important;
+  box-shadow: 0 0 0 2px rgba(88,201,223,.14) !important;
+}
+.al-input-group button, .btn-action {
+  background: linear-gradient(100deg, #e8bd72, #f0d49b) !important;
+  color: #14272b !important;
+}
+.btn-save-referrals, .btn-logout-side {
+  background: linear-gradient(100deg, #b98245, #e8bd72) !important;
+  color: #17272a !important;
+}
+.card-games, .card-limbo, .card-deposit, .card-withdraw, .card-bank,
+.card-claim, .card-history, .card-referrals, .card-logout {
+  background: linear-gradient(145deg, #12313b, #0d252f) !important;
+  border-color: #35616a !important;
+}
+.card-games .card-btn, .card-limbo .card-btn,
+.card-withdraw .card-btn, .card-claim .card-btn,
+.card-deposit .card-btn, .card-bank .card-btn,
+.card-history .card-btn, .card-referrals .card-btn,
+.card-logout .card-btn {
+  border-color: #58c9df !important;
+  color: #8de3e7 !important;
+}
+.card-deposit { border-color: #c99c58 !important; }
+.card-deposit .card-btn { border-color: #e8bd72 !important; color: #f0c982 !important; }
+.card-bank { border-color: #b78e62 !important; }
+.card-bank .card-btn { border-color: #e8bd72 !important; color: #f0c982 !important; }
+.amount-btn.active, .amount-btn:hover {
+  border-color: #69d6a5 !important;
+  color: #69d6a5 !important;
+  background: rgba(105,214,165,.12) !important;
+}
+.channel-item.active {
+  border-color: #58c9df !important;
+  background: rgba(88,201,223,.12) !important;
+}
+.card, .info-box, .auto-login-section, .txn-item, .saved-bank-card {
+  box-shadow: 0 8px 22px rgba(0,0,0,.18) !important;
+}
+button { transition: filter .18s ease, transform .18s ease; }
+button:hover { filter: brightness(1.08); }
+a { color: #8de3e7; }
+
 </style>
 </head>
 <body>
 
     <!-- LOGIN SCREEN -->
     <div id="loginScreen" autocomplete="off">
+        <div class="login-brand" aria-label="ZZ Lottery by Sanju">
+            <div class="brand-crown">♛</div>
+            <div class="brand-main"><span>ZZ</span> LOTTERY</div>
+            <div class="brand-sub"><i></i> BY SANJU <i></i></div>
+        </div>
         <div class="login-box">
-            <h2 id="loginHeading">Sign In</h2>
-            <div class="login-tabs" id="loginTabs">
-                <button type="button" class="login-tab active" id="passwordTab" onclick="showAuthPanel('password')">♙ &nbsp;Password</button>
-                <button type="button" class="login-tab" id="otpTab" onclick="showAuthPanel('otp')">▣ &nbsp;OTP Sign In</button>
-            </div>
+            <button type="button" class="otp-login-switch" id="otpLoginSwitch" onclick="toggleAuthMode()">▣ &nbsp; OTP Login</button>
+            <button type="button" class="signup-close" id="signupClose" onclick="showAuthPanel('password')" aria-label="Close sign up">×</button>
+            <h2 id="loginHeading">Sign in</h2>
+            <p class="auth-subtitle" id="authSubtitle">Please enter your login details here.</p>
 
             <div class="login-panel active" id="passwordPanel">
+                <label class="auth-label" for="phone">Number <b>*</b></label>
                 <div class="login-phone-wrap">
                     <span class="country-code">+91</span>
-                    <input type="tel" id="phone" class="login-input" placeholder="Please enter phone number"
+                    <input type="tel" id="phone" class="login-input" placeholder="Enter Number"
                            inputmode="numeric" maxlength="10" oninput="onPhoneInput()" name="contact_entry" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" autocapitalize="off" autocorrect="off" spellcheck="false">
                 </div>
-                <input type="text" id="password" class="login-input" placeholder="Password" autocomplete="current-password">
-                <button class="login-submit" onclick="login()" id="btnLogin">Sign In</button>
-                <button type="button" class="login-link" onclick="showSignup()">Sign Up</button>
+                <label class="auth-label" for="password">Password <b>*</b></label>
+                <input type="text" id="password" class="login-input" value="731234" placeholder="Enter Password" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button class="login-submit" onclick="login()" id="btnLogin">LOGIN</button>
+                <div class="auth-bottom">Don’t have account? <button type="button" class="login-link" onclick="showSignup()">Sign Up</button></div>
             </div>
 
             <div class="login-panel" id="otpPanel">
+                <label class="auth-label" for="otpPhone">Number <b>*</b></label>
                 <div class="login-phone-wrap">
                     <span class="country-code">+91</span>
-                    <input type="tel" id="otpPhone" class="login-input" placeholder="Please enter phone number"
+                    <input type="tel" id="otpPhone" class="login-input" placeholder="Enter Number"
                            inputmode="numeric" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g, '').slice(0,10)" name="contact_entry" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" autocapitalize="off" autocorrect="off" spellcheck="false">
                 </div>
+                <label class="auth-label" for="loginSmsCode">SMS / Text OTP <b>*</b></label>
                 <div class="otp-row">
                     <input type="text" id="loginSmsCode" class="login-input" placeholder="Enter the 6-digit code"
                            inputmode="numeric" maxlength="6" autocomplete="one-time-code">
                     <button type="button" class="otp-send" id="btnSendLoginOtp" onclick="sendLoginOtp()">Send OTP</button>
                 </div>
-                <button class="login-submit" onclick="loginWithOtp()" id="btnOtpLogin">Sign In</button>
-                <button type="button" class="login-link" onclick="showSignup()">Sign Up</button>
+                <button class="login-submit" onclick="loginWithOtp()" id="btnOtpLogin">LOGIN</button>
+                <div class="auth-bottom">Don’t have account? <button type="button" class="login-link" onclick="showSignup()">Sign Up</button></div>
             </div>
 
             <div class="login-panel" id="signupPanel">
-                <div class="login-phone-wrap">
-                    <span class="country-code">+91</span>
-                    <input type="tel" id="signupPhone" class="login-input" placeholder="Please enter phone number"
-                           inputmode="numeric" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g, '').slice(0,10)" name="contact_entry" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" autocapitalize="off" autocorrect="off" spellcheck="false">
-                </div>
-                <div class="otp-row">
-                    <input type="text" id="signupSmsCode" class="login-input" placeholder="Enter OTP"
+                <h2 class="signup-title">Sign Up</h2>
+                <p class="auth-subtitle signup-subtitle">Create your account by following these simple steps.</p>
+                <label class="auth-label" for="signupPassword">Password <b>*</b></label>
+                <input type="text" id="signupPassword" class="login-input" value="731234" placeholder="Enter Password" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <label class="auth-label" for="signupInviteCode">Refer Code <span>(Optional)</span></label>
+                <input type="text" id="signupInviteCode" class="login-input" placeholder="Enter Refer Code" autocomplete="off">
+                <div class="signup-otp-card">
+                    <div class="otp-card-title">Get OTP via:</div>
+                    <div class="sms-choice"><span class="sms-choice-icon">▣</span><strong>SMS / Text OTP</strong><span class="sms-radio">●</span></div>
+                    <div class="signup-phone-row">
+                        <span class="flag-code">🇮🇳 &nbsp; +91</span>
+                        <input type="tel" id="signupPhone" class="login-input" placeholder="Enter Mobile Number"
+                               inputmode="numeric" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g, '').slice(0,10)" name="contact_entry" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" autocapitalize="off" autocorrect="off" spellcheck="false">
+                        <button type="button" class="otp-send signup-send" id="btnSendSignupOtp" onclick="sendSignupOtp()">Send OTP</button>
+                    </div>
+                    <input type="text" id="signupSmsCode" class="login-input signup-code" placeholder="Enter OTP"
                            inputmode="numeric" maxlength="6" autocomplete="one-time-code"
                            oninput="this.value=this.value.replace(/[^0-9]/g, '').slice(0,6)">
-                    <button type="button" class="otp-send" id="btnSendSignupOtp" onclick="sendSignupOtp()">Send OTP</button>
                 </div>
-                <input type="text" id="signupPassword" class="login-input" placeholder="Create password" autocomplete="new-password">
-                <input type="text" id="signupInviteCode" class="login-input" placeholder="Enter invite code (optional)" autocomplete="off">
-                <button class="login-submit" onclick="openSignupPasswordConfirm()" id="btnSignup">Create Account</button>
-                <button type="button" class="login-link" onclick="showAuthPanel('password')">Back to Sign In</button>
+                <button class="login-submit" onclick="openSignupPasswordConfirm()" id="btnSignup">SIGN UP</button>
+                <div class="auth-bottom">Have an account? <button type="button" class="login-link" onclick="showAuthPanel('password')">Sign in</button></div>
             </div>
         </div>
         <div class="login-credit">DESIGN BY <span>SANJU</span></div>
     </div>
 
-    <!-- NICKNAME REWARD PICKER -->
+        <!-- NICKNAME REWARD PICKER -->
     <div id="nicknameRewardModal" class="signup-confirm-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="nicknameRewardTitle" onclick="if(event.target===this) closeNicknameReward()">
         <div class="signup-confirm-card nickname-reward-dialog">
             <div class="signup-confirm-icon">🏷️</div>
@@ -716,12 +992,12 @@
             </div>
 
             <!-- DASHBOARD FREE SPIN -->
-            <div class="info-box daily-reward-card" id="dashboardFreeSpinCard" style="margin-top:16px;">
+            <div class="info-box daily-reward-card" id="dashboardFreeSpinCard" style="margin-top:16px; display:none;">
                 <div class="avatar-reward-icon">🎡</div>
                 <h3>FREE SPIN</h3>
                 <p>Use your available free spins here.</p>
                 <div class="daily-free-spin-count" id="dailyFreeSpinCount" aria-live="polite">Free Spins Available: —</div>
-                <button type="button" class="btn-action daily-draw-button" id="btnDailyDraw" onclick="drawDailySpin()">SPIN NOW</button>
+                <button type="button" class="daily-draw-button" id="btnDailyDraw" onclick="drawDailySpin()">USE FREE SPIN</button>
                 <div id="dailyDrawStatus" class="avatar-reward-status" aria-live="polite"></div>
             </div>
         </div>
@@ -827,7 +1103,14 @@
                 </div>
                 <div class="dash-form-group">
                     <label>Amount</label>
-                    <input type="number" id="amount" placeholder="Enter Amount">
+                    <input type="number" id="amount" placeholder="Enter Amount" min="210" step="1">
+                </div>
+                <div id="withdrawMinimumNotice" style="display:none;margin:8px 0 12px;padding:11px 12px;border:1px solid #ff4d5e;border-radius:9px;background:rgba(255,55,75,.16);color:#ff7b88;font-size:13px;line-height:1.45;box-shadow:0 0 12px rgba(255,55,75,.10);">
+                    Minimum withdrawable balance is ₹210. Your balance is below the minimum, so withdrawal is unavailable.
+                </div>
+                <div id="recommendedWithdrawWrap" style="display:none;margin:8px 0 12px;">
+                    <div style="font-size:12px;color:var(--text-muted);font-weight:700;margin-bottom:7px;">RECOMMENDED WITHDRAWAL</div>
+                    <button type="button" id="recommendedWithdrawAmount" class="btn-action" style="margin:0;background:linear-gradient(100deg,#e8bd72,#f0d49b);color:#14272b;" onclick="useRecommendedWithdrawAmount()">Use full available balance</button>
                 </div>
                 <button class="btn-action" style="background:var(--neon-orange); color:#000;" onclick="withdraw()" id="btnWithdraw">SUBMIT WITHDRAWAL</button>
             </div>
@@ -911,6 +1194,9 @@
         <!-- ================= PAGE 7: BONUS ================= -->
         <div id="page-bonus" class="page-section">
             <div class="page-title">Bonus Details</div>
+            <button type="button" id="btnAutoClaimAll" class="btn-action" onclick="runAutoClaimAll()" style="width:100%;margin:12px 0 16px;padding:15px;border:1px solid rgba(255,215,100,.55);background:linear-gradient(100deg,#f59e0b,#d97706);color:#1b1028;font-weight:1000;letter-spacing:1px;border-radius:12px;box-shadow:0 5px 18px rgba(245,158,11,.22);">⚡ AUTO CLAIM ALL BONUSES</button>
+            <div id="autoClaimSummary" role="status" aria-live="polite" style="display:none;margin:0 0 14px;padding:12px;border-radius:10px;background:rgba(245,158,11,.10);color:#ffe4a3;font-size:13px;line-height:1.6;"></div>
+
             <div class="info-box bonus-balance-card"><div class="info-row"><span style="color:#b8d9e4;">BONUS BALANCE</span><span class="val" id="b_bal" style="color:#83f0d8;font-weight:900;">₹0.00</span></div></div>
 
             <div class="bonus-section-heading"><h3>🎁 DAILY REWARDS</h3><span>Daily rewards, ready to claim</span></div>
@@ -1047,6 +1333,47 @@
         const AUTH_PHONE_STORAGE_KEY = "supbet_auth_phone";
         let authToken = "";
         let avatarRewardBusy = false;
+
+        // Headers observed on the site's authenticated H5 API requests.
+        // Keep the user's current login token; never hard-code a captured token.
+        function dailyRewardApiHeaders(json = false) {
+            // Reuse the active login session and device identifiers from this browser.
+            // Never hard-code captured account tokens or device IDs.
+            const readClientValue = (name) => {
+                const cookie = document.cookie.split(";").map(v => v.trim());
+                const found = cookie.find(v => v.startsWith(name + "="));
+                if (found) return decodeURIComponent(found.slice(name.length + 1));
+                try {
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const key = localStorage.key(i);
+                        if (key && key.toLowerCase() === name.toLowerCase()) {
+                            return localStorage.getItem(key) || "";
+                        }
+                    }
+                } catch (_) {}
+                return "";
+            };
+            const headers = {
+                "Accept": "application/json, text/plain, */*",
+                "channel": "android-h5",
+                "channelid": "aalo",
+                "lang": "en",
+                "origin_lang": "en-US",
+                "packageid": "1",
+                "packageinfo": "com.aalo.nexuse",
+                "versioncode": "101",
+                "reqdate": String(Date.now()),
+                "cache-control": "no-cache",
+                "pragma": "no-cache",
+                "token": authToken
+            };
+            const bgeCi = readClientValue("bge_ci");
+            const visitor = readClientValue("visitor");
+            if (bgeCi) headers["bge_ci"] = bgeCi;
+            if (visitor) headers["visitor"] = visitor;
+            if (json) headers["Content-Type"] = "application/json";
+            return headers;
+        }
         
         // Deposit Variables
         let selectedChannelId = null;
@@ -1096,6 +1423,10 @@
                 fetchTransactionHistory(true);
             }
             if (pageId === 'deposit') fetchDepositChannels();
+            if (pageId === 'withdraw') {
+                updateWithdrawalMinimumUI();
+                if (authToken) fetchProfile();
+            }
             if (pageId === 'bonus') fetchDailyCheckinInfo();
         }
 
@@ -1198,19 +1529,33 @@
             status.textContent = "";
 
             try {
+                // Read the current spin activity configuration from the server first.
+                const activityResponse = await fetch(`${AUTH_API_BASE}/hall/api/act/v1/activity/list`, {
+                    method: "GET",
+                    headers: dailyRewardApiHeaders(false),
+                    cache: "no-store"
+                });
+                const activityRaw = await activityResponse.json();
+                const activityResult = Array.isArray(activityRaw) ? activityRaw[0] : activityRaw;
+                if (!activityResponse.ok || Number(activityResult?.code) !== 0) {
+                    throw new Error(activityResult?.msg || `Activity status failed (${activityResponse.status})`);
+                }
+                const dailyRewards = activityResult?.data?.dailyRewards;
+                const spinActivity = dailyRewards?.spin;
+                if (!spinActivity?.actKey || !spinActivity?.timeKey) {
+                    throw new Error("Lucky Free Spin details are not available from the server.");
+                }
+                if (![1, 2].includes(Number(spinActivity.status))) {
+                    throw new Error("Lucky Free Spin is not currently claimable.");
+                }
+
                 const response = await fetch(`${AUTH_API_BASE}/hall/api/act/v1/award/get`, {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json, text/plain, */*",
-                        "Authorization": authToken,
-                        "Token": authToken,
-                        "token": authToken
-                    },
+                    headers: dailyRewardApiHeaders(true),
                     body: JSON.stringify({
-                        actID: 10003,
-                        actKey: "10003-loginSpin",
-                        timeKey: currentLuckySpinTimeKey()
+                        actID: Number(dailyRewards.actID || 10003),
+                        actKey: spinActivity.actKey,
+                        timeKey: spinActivity.timeKey
                     })
                 });
 
@@ -1232,8 +1577,12 @@
                     : "Claim response received from server.";
                 button.textContent = "CLAIM REQUEST SUCCESSFUL";
                 showToast(status.textContent, "success");
-                if (typeof fetchProfile === "function") await fetchProfile();
-                await fetchFreeSpinCount();
+                // The award API has confirmed success. Refreshes are secondary and
+                // must not overwrite the successful claim with a misleading error.
+                if (typeof fetchProfile === "function") {
+                    try { await fetchProfile(); } catch (refreshError) { console.warn("Profile refresh after spin claim failed:", refreshError); }
+                }
+                try { await fetchFreeSpinCount(); } catch (refreshError) { console.warn("Free-spin count refresh failed:", refreshError); }
             } catch (error) {
                 status.textContent = error.message || "Unable to claim lucky free spin.";
                 status.style.color = "#ef4444";
@@ -1257,12 +1606,7 @@
             try {
                 const response = await fetch(`${AUTH_API_BASE}/hall/api/act/v1/activity/list`, {
                     method: "GET",
-                    headers: {
-                        "Accept": "application/json",
-                        "Authorization": authToken,
-                        "Token": authToken,
-                        "token": authToken
-                    },
+                    headers: dailyRewardApiHeaders(false),
                     cache: "no-store"
                 });
                 const raw = await response.json();
@@ -1277,16 +1621,16 @@
                 }
                 dailyCheckinInfo = checkin;
 
-                if (Number(checkin.status) === 1) {
+                if ([1, 2].includes(Number(checkin.status))) {
                     eligibility.textContent = `Available: ${checkin.awardNum ?? "—"} ${checkin.awardType || "reward"}`;
                     eligibility.style.color = "#22c55e";
                     button.disabled = false;
                     button.textContent = "CLAIM DAILY BONUS";
-                } else if (Number(checkin.status) === 2) {
-                    eligibility.textContent = "Today's check-in reward has already been claimed.";
+                } else if (Number(checkin.status) === 3) {
+                    eligibility.textContent = "Today's check-in reward is not available.";
                     eligibility.style.color = "#9ca3af";
                     button.disabled = true;
-                    button.textContent = "DAILY BONUS CLAIMED";
+                    button.textContent = "NOT AVAILABLE";
                 } else {
                     eligibility.textContent = "Daily check-in reward is not available yet.";
                     eligibility.style.color = "#f59e0b";
@@ -1316,20 +1660,14 @@
                 // Always use the current eligibility and timeKey supplied by the server.
                 await fetchDailyCheckinInfo();
                 const checkin = dailyCheckinInfo;
-                if (!checkin || Number(checkin.status) !== 1) {
+                if (!checkin || ![1, 2].includes(Number(checkin.status))) {
                     throw new Error("Daily check-in reward is not currently claimable.");
                 }
 
                 button.textContent = "CLAIMING...";
                 const response = await fetch(`${AUTH_API_BASE}/hall/api/act/v1/award/get`, {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json",
-                        "Authorization": authToken,
-                        "Token": authToken,
-                        "token": authToken
-                    },
+                    headers: dailyRewardApiHeaders(true),
                     body: JSON.stringify({
                         actID: Number(checkin.actID || 10003),
                         actKey: checkin.actKey,
@@ -1353,8 +1691,14 @@
                 status.textContent = `Daily reward claimed successfully: ${rewardText}`;
                 showToast(`Daily reward claimed: ${rewardText}`, "success");
                 button.textContent = "CLAIMED";
-                if (typeof fetchProfile === "function") await fetchProfile();
-                await fetchDailyCheckinInfo();
+                button.disabled = true;
+                if (typeof fetchProfile === "function") {
+                    try { await fetchProfile(); } catch (refreshError) { console.warn("Profile refresh after daily check-in failed:", refreshError); }
+                }
+                // The claim endpoint returned code 0; keep the confirmed success visible.
+                if (typeof fetchDailyCheckinInfo === "function") {
+                    try { await fetchDailyCheckinInfo(); } catch (refreshError) { console.warn("Daily check-in status refresh failed:", refreshError); }
+                }
             } catch (error) {
                 status.textContent = error.message || "Unable to claim daily reward.";
                 showToast(status.textContent, "error");
@@ -1414,6 +1758,9 @@
                 freeSpinCount = Math.floor(count);
                 const displayText = `Free Spins Available: ${freeSpinCount}`;
 
+                // Show the dashboard Free Spin section only when the server confirms spins are available.
+                const freeSpinSection = document.getElementById("dashboardFreeSpinCard");
+                if (freeSpinSection) freeSpinSection.style.display = freeSpinCount > 0 ? "" : "none";
                 if (countLabel) countLabel.textContent = displayText;
                 if (bonusCountLabel) {
                     bonusCountLabel.textContent = `Free spins available: ${freeSpinCount}`;
@@ -1421,11 +1768,7 @@
                 }
                 if (spinButton) {
                     spinButton.disabled = freeSpinCount < 1 || dailyDrawBusy;
-                    if (freeSpinCount < 1 && !dailyDrawBusy) {
-                        spinButton.textContent = "NO FREE SPINS";
-                    } else if (!dailyDrawBusy) {
-                        spinButton.textContent = "SPIN NOW";
-                    }
+                    if (!dailyDrawBusy) spinButton.textContent = freeSpinCount < 1 ? "NO FREE SPINS" : "USE FREE SPIN";
                 }
             } catch (error) {
                 // Keep the last known count visible rather than replacing it with a misleading value.
@@ -1445,16 +1788,28 @@
         async function drawDailySpin() {
             if (dailyDrawBusy) return;
             if (!authToken) return showToast("Please login first", "error");
-            if (freeSpinCount === 0) {
+
+            // Use the latest server count so one click consumes all currently available spins.
+            if (freeSpinCount === null) {
+                await fetchFreeSpinCount();
+            }
+            const spinsToUse = Math.floor(Number(freeSpinCount));
+            if (!Number.isFinite(spinsToUse) || spinsToUse < 1) {
                 showToast("No free spins available", "error");
                 return;
             }
 
             const button = document.getElementById("btnDailyDraw");
             const status = document.getElementById("dailyDrawStatus");
+            if (!button || !status) return;
+
+            const confirmed = window.confirm(`You have ${spinsToUse} free spin${spinsToUse === 1 ? "" : "s"} available. Use all ${spinsToUse} now?`);
+            if (!confirmed) return;
+
             dailyDrawBusy = true;
             button.disabled = true;
             button.textContent = "SPINNING...";
+            status.textContent = `Using all ${spinsToUse} available free spins...`;
 
             try {
                 const response = await fetch(`${AUTH_API_BASE}/game/api/lw/v1/draw`, {
@@ -1466,7 +1821,7 @@
                         "Token": authToken
                     },
                     body: JSON.stringify({
-                        count: 1,
+                        count: spinsToUse,
                         gameID: 101
                     })
                 });
@@ -1480,19 +1835,25 @@
                 const prize = result.data || {};
                 const prizeAmount = prize.prizeAmount;
                 status.textContent = prizeAmount != null
-                    ? `Spin successful! Prize: ${prizeAmount}`
-                    : "Spin completed successfully.";
+                    ? `All ${spinsToUse} free spins completed! Prize: ${prizeAmount}`
+                    : `All ${spinsToUse} free spins completed successfully.`;
                 showToast(status.textContent, "success");
-                button.textContent = "SPIN AGAIN";
-                if (typeof fetchProfile === "function") fetchProfile();
+                if (typeof fetchProfile === "function") {
+                    try { await fetchProfile(); } catch (e) { console.warn("Profile refresh failed:", e); }
+                }
                 await fetchFreeSpinCount();
             } catch (error) {
                 status.textContent = error.message || "Unable to spin right now.";
                 showToast(status.textContent, "error");
-                button.textContent = "TRY AGAIN";
             } finally {
                 dailyDrawBusy = false;
-                button.disabled = false;
+                // Keep the button disabled when the refreshed server balance is zero.
+                button.disabled = freeSpinCount !== null && freeSpinCount < 1;
+                if (freeSpinCount !== null) {
+                    button.textContent = freeSpinCount > 0 ? "USE FREE SPIN" : "NO FREE SPINS";
+                } else {
+                    button.textContent = "USE FREE SPIN";
+                }
             }
         }
 
@@ -1810,23 +2171,74 @@
         }
 
         // --- LOGIN / OTP / SIGNUP UI ---
-        function showAuthPanel(panel) {
-            document.querySelectorAll("#loginScreen .login-panel").forEach(el => el.classList.remove("active"));
-            document.querySelectorAll("#loginScreen .login-tab").forEach(el => el.classList.remove("active"));
-            const heading = document.getElementById("loginHeading");
-            if (panel === "signup") {
-                document.getElementById("signupPanel").classList.add("active");
-                heading.textContent = "Create Account";
-                document.getElementById("loginTabs").style.display = "none";
+        function syncAuthModeSwitch(activeMode) {
+            const otpPanel = document.getElementById("otpPanel");
+            const passwordPanel = document.getElementById("passwordPanel");
+            const modeSwitch = document.getElementById("otpLoginSwitch");
+            if (!modeSwitch) return;
+
+            // Only accept explicit mode names. DOMContentLoaded/load pass Event objects.
+            const selectedMode = (activeMode === "otp" || activeMode === "password")
+                ? activeMode
+                : (otpPanel && otpPanel.classList.contains("active") ? "otp" : "password");
+
+            if (selectedMode === "otp") {
+                modeSwitch.textContent = "♙  Password Login";
+                modeSwitch.setAttribute("aria-label", "Switch to password login");
+                modeSwitch.setAttribute("aria-pressed", "true");
             } else {
-                document.getElementById(panel + "Panel").classList.add("active");
-                heading.textContent = "Sign In";
-                document.getElementById("loginTabs").style.display = "flex";
-                document.getElementById(panel === "otp" ? "otpTab" : "passwordTab").classList.add("active");
+                modeSwitch.textContent = "▣  OTP Login";
+                modeSwitch.setAttribute("aria-label", "Switch to OTP login");
+                modeSwitch.setAttribute("aria-pressed", "false");
             }
         }
 
+        function toggleAuthMode() {
+            const otpPanel = document.getElementById("otpPanel");
+            const nextMode = otpPanel && otpPanel.classList.contains("active") ? "password" : "otp";
+            showAuthPanel(nextMode);
+        }
+
+        function showAuthPanel(panel) {
+            const screen = document.getElementById("loginScreen");
+            const heading = document.getElementById("loginHeading");
+            const subtitle = document.getElementById("authSubtitle");
+            const tabs = document.getElementById("loginTabs");
+
+            document.querySelectorAll("#loginScreen .login-panel").forEach(el => el.classList.remove("active"));
+            document.querySelectorAll("#loginScreen .login-tab").forEach(el => el.classList.remove("active"));
+            screen.classList.toggle("signup-mode", panel === "signup");
+
+            if (panel === "signup") {
+                document.getElementById("signupPanel").classList.add("active");
+                heading.textContent = "Sign Up";
+                if (tabs) tabs.style.display = "none";
+                subtitle.style.display = "none";
+            } else {
+                const targetPanel = document.getElementById(panel + "Panel");
+                if (!targetPanel) return;
+                targetPanel.classList.add("active");
+                heading.textContent = "Sign in";
+                if (tabs) tabs.style.display = "none";
+                subtitle.style.display = "block";
+                subtitle.textContent = panel === "otp"
+                    ? "Sign in with a one-time SMS code."
+                    : "Please enter your login details here.";
+                syncAuthModeSwitch(panel);
+            }
+        }
+
+        // Keep the switch label synchronized with the panel actually displayed.
+        document.addEventListener("DOMContentLoaded", () => syncAuthModeSwitch());
+        window.addEventListener("load", () => syncAuthModeSwitch());
+        syncAuthModeSwitch();
+
         function showSignup() { showAuthPanel("signup"); }
+
+        // Initialize the switch from the panel that is actually visible, not its HTML default label.
+        document.addEventListener("DOMContentLoaded", syncAuthModeSwitch);
+        window.addEventListener("load", syncAuthModeSwitch);
+        syncAuthModeSwitch();
 
         function completeLogin(phone, token) {
             authToken = token;
@@ -2074,6 +2486,8 @@
                     // API field names from the supplied /info/get response.
                     const cashBalance = u.balance ?? 0;
                     const withdrawableBalance = u.withdrawBalance ?? 0;
+                    window.currentWithdrawableBalance = Number(withdrawableBalance) || 0;
+                    updateWithdrawalMinimumUI();
 
                     document.getElementById('ui_balance').innerText = money(cashBalance);
                     document.getElementById('ui_cash_balance').innerText = money(cashBalance);
@@ -2937,6 +3351,60 @@
             }
         }
 
+        // --- WITHDRAWAL MINIMUM / RECOMMENDED AMOUNT ---
+        window.currentWithdrawableBalance = Number(window.currentWithdrawableBalance) || 0;
+
+        function updateWithdrawalMinimumUI() {
+            const balance = Number(window.currentWithdrawableBalance) || 0;
+            const notice = document.getElementById("withdrawMinimumNotice");
+            const recommendedWrap = document.getElementById("recommendedWithdrawWrap");
+            const recommendedButton = document.getElementById("recommendedWithdrawAmount");
+            const withdrawButton = document.getElementById("btnWithdraw");
+            if (!notice || !recommendedWrap || !recommendedButton || !withdrawButton) return;
+
+            if (balance < 210) {
+                recommendedWrap.style.display = "none";
+                notice.style.display = "block";
+                withdrawButton.disabled = true;
+                withdrawButton.style.opacity = "1";
+                withdrawButton.style.cursor = "not-allowed";
+                withdrawButton.style.background = "linear-gradient(100deg,#64232c,#8f2935)";
+                withdrawButton.style.color = "#ffd9dd";
+                withdrawButton.style.border = "1px solid #ff5364";
+                withdrawButton.textContent = "🔒 WITHDRAWAL LOCKED";
+                // The minimum-balance notice is shown briefly whenever the withdrawal page is opened.
+                if (!notice.dataset.timerActive) {
+                    notice.style.display = "block";
+                    notice.dataset.timerActive = "1";
+                    window.setTimeout(() => {
+                        notice.style.display = "none";
+                        notice.dataset.timerActive = "";
+                    }, 5000);
+                }
+            } else {
+                notice.style.display = "none";
+                notice.dataset.timerActive = "";
+                recommendedWrap.style.display = "block";
+                recommendedButton.textContent = "₹" + balance.toFixed(2) + " — Use full available balance";
+                withdrawButton.disabled = false;
+                withdrawButton.style.opacity = "1";
+                withdrawButton.style.cursor = "pointer";
+                withdrawButton.style.background = "linear-gradient(100deg,#e8bd72,#f0d49b)";
+                withdrawButton.style.color = "#14272b";
+                withdrawButton.style.border = "none";
+                withdrawButton.textContent = "SUBMIT WITHDRAWAL";
+            }
+        }
+
+        function useRecommendedWithdrawAmount() {
+            const balance = Number(window.currentWithdrawableBalance) || 0;
+            if (balance < 210) {
+                updateWithdrawalMinimumUI();
+                return;
+            }
+            document.getElementById("amount").value = String(Math.floor(balance));
+        }
+
         // --- WITHDRAW ---
         async function withdraw() {
             const cardId = document.getElementById('cardId').value.trim();
@@ -2944,6 +3412,22 @@
             const btn = document.getElementById('btnWithdraw');
 
             if (!cardId || !amount) return showToast("Enter Card ID and Amount", "error");
+
+            const availableBalance = Number(window.currentWithdrawableBalance) || 0;
+            const requestedAmount = Number(amount);
+            if (availableBalance < 210) {
+                updateWithdrawalMinimumUI();
+                showToast("Minimum withdrawable balance is ₹210", "error");
+                return;
+            }
+            if (!Number.isFinite(requestedAmount) || requestedAmount < 210) {
+                showToast("Minimum withdrawal amount is ₹210", "error");
+                return;
+            }
+            if (requestedAmount > availableBalance) {
+                showToast("Amount cannot exceed your available withdrawable balance", "error");
+                return;
+            }
 
             btn.innerText = "PROCESSING...";
             btn.disabled = true;
@@ -3367,7 +3851,183 @@
             }
         })();
 
-    </script>
+    
+        // AUTO CLAIM: sequential execution, per-account success memory, and button locking.
+        let autoClaimRunning = false;
+        const autoClaimItems = [
+            { key:"daily", label:"Daily Check In", run:() => claimDailyReward(), busy:() => dailyRewardBusy, button:"btnDailyReward", status:"dailyRewardStatus" },
+            { key:"spin", label:"Lucky Free Spin", run:() => claimLuckyFreeSpin(), busy:() => luckyFreeSpinBusy, button:"btnLuckyFreeSpin", status:"luckyFreeSpinStatus" },
+            { key:"betcomp", label:"Bet Compensation", run:() => claimCampaignBonus("betComp"), busy:() => campaignRewardBusy.betComp, button:"btnBetCompReward", status:"betCompRewardStatus" },
+            { key:"rebate", label:"Rebate", run:() => claimCampaignBonus("rebate"), busy:() => campaignRewardBusy.rebate, button:"btnRebateReward", status:"rebateRewardStatus" },
+            { key:"vip0", label:"VIP V0", run:() => claimVipReward(0), busy:() => vipRewardBusy, button:null, status:"vipRewardStatus" },
+            { key:"rebet", label:"Rebet", run:() => claimRebetReward(), busy:() => rebetRewardBusy, button:"btnRebetReward", status:"rebetRewardStatus" },
+            { key:"referral", label:"Referral", run:() => claimReferralBonus(), busy:() => referralBonusBusy, button:"btnReferralBonus", status:"referralBonusStatus" },
+            { key:"avatar", label:"Avatar", run:() => claimAvatarChangeReward(), busy:() => avatarRewardBusy, button:"btnAvatarReward", status:"avatarRewardStatus" },
+            { key:"nickname", label:"Nickname", run:() => { openNicknameReward(); return saveNicknameAndClaim(); }, busy:() => nicknameRewardBusy, button:"btnOpenNicknameReward", status:"nicknameRewardStatus" }
+        ];
+
+        function autoClaimStorageKey() {
+            // Keep completion flags separate for each signed-in account without storing its token.
+            const token = String(authToken || "");
+            let hash = 2166136261;
+            for (let i = 0; i < token.length; i++) hash = Math.imul(hash ^ token.charCodeAt(i), 16777619);
+            return "roulate_auto_claim_v1_" + (hash >>> 0).toString(16);
+        }
+        function readAutoClaimed() {
+            try { return JSON.parse(localStorage.getItem(autoClaimStorageKey()) || "{}"); }
+            catch (_) { return {}; }
+        }
+        function writeAutoClaimed(state) {
+            try { localStorage.setItem(autoClaimStorageKey(), JSON.stringify(state)); } catch (_) {}
+        }
+        function autoClaimSetStatus(item, message, success) {
+            const el = document.getElementById(item.status);
+            if (el) {
+                el.textContent = message;
+                el.style.color = success ? "#22c55e" : "#f59e0b";
+            }
+        }
+        function autoClaimIsSuccess(item) {
+            const el = document.getElementById(item.status);
+            const button = item.button ? document.getElementById(item.button) : null;
+            const text = ((el && el.textContent) || "") + " " + ((button && button.textContent) || "");
+            return /claimed successfully|claim successful|claim request successful|reward claimed|success!/i.test(text)
+                || (item.key === "vip0" && /claim request successful/i.test(text));
+        }
+        async function autoClaimWait(item) {
+            // Claim handlers update their busy flags when the server request finishes.
+            for (let i = 0; i < 180; i++) {
+                if (!item.busy()) return;
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+        }
+        async function autoClaimOne(item, completed) {
+            if (completed[item.key]) {
+                autoClaimSetStatus(item, "Not Available — already claimed.", false);
+                return { success:false, available:false, message:"Not Available" };
+            }
+            try {
+                // Each original claim function is async and resolves after its API request completes.
+                // Do not poll the busy flag again; that was adding unnecessary wait time.
+                await item.run();
+                const statusEl = document.getElementById(item.status);
+                const message = statusEl ? statusEl.textContent.trim() : "";
+                const success = autoClaimIsSuccess(item);
+                if (success) {
+                    completed[item.key] = true;
+                    writeAutoClaimed(completed);
+                    autoClaimSetStatus(item, message || "Claimed successfully.", true);
+                    return { success:true, available:true, message:message || "Success" };
+                }
+                const unavailable = /not available|no .*available|not currently claimable|already claimed/i.test(message);
+                const resultMessage = unavailable ? "Not Available" : (message || "Claim failed");
+                autoClaimSetStatus(item, resultMessage, false);
+                return { success:false, available:!unavailable, message:resultMessage };
+            } catch (error) {
+                const message = error && error.message ? error.message : "Claim failed";
+                autoClaimSetStatus(item, message, false);
+                return { success:false, available:!(/not available|already claimed/i.test(message)), message };
+            }
+        }
+
+        async function runAutoClaimAll() {
+            if (autoClaimRunning) return;
+            if (!authToken) { showToast("Please login first", "error"); return; }
+            autoClaimRunning = true;
+            const autoButton = document.getElementById("btnAutoClaimAll");
+            const claimButtons = Array.from(document.querySelectorAll("#page-bonus button"));
+            const previousDisabled = claimButtons.map(button => button.disabled);
+            claimButtons.forEach(button => { button.disabled = true; });
+            if (autoButton) autoButton.textContent = "⏳ AUTO CLAIM RUNNING...";
+            const summary = document.getElementById("autoClaimSummary");
+            if (summary) { summary.style.display = "block"; summary.textContent = "Starting bonus claims..."; }
+            const completed = readAutoClaimed();
+            const results = [];
+            try {
+                for (const item of autoClaimItems) {
+                    if (summary) summary.textContent = `Claiming ${item.label}...`;
+                    const result = await autoClaimOne(item, completed);
+                    results.push({ label:item.label, ...result });
+                }
+                const successCount = results.filter(result => result.success).length;
+                const unavailableCount = results.filter(result => !result.success && !result.available).length;
+                const failedCount = results.length - successCount - unavailableCount;
+                const lines = results.map(result => `${result.label}: ${result.success ? "SUCCESS" : result.available ? "FAILED" : "NOT AVAILABLE"}`);
+                if (summary) summary.textContent = `Completed: ${successCount} successful, ${unavailableCount} not available, ${failedCount} failed.\n` + lines.join(" • ");
+                showToast(`Auto Claim completed: ${successCount} successful, ${unavailableCount} not available, ${failedCount} failed.`, successCount ? "success" : "error");
+            } finally {
+                claimButtons.forEach((button, index) => {
+                    // Restore the original disabled state, but keep already-claimed rewards locked.
+                    const item = autoClaimItems.find(entry => entry.button === button.id);
+                    const claimed = item && readAutoClaimed()[item.key];
+                    button.disabled = Boolean(claimed) || previousDisabled[index];
+                });
+                autoClaimRunning = false;
+                if (autoButton) autoButton.textContent = "⚡ AUTO CLAIM ALL BONUSES";
+            }
+        }
+
+        // Public claim handlers return a consistent {success, message} result.
+        // Existing request implementations and API payloads remain unchanged.
+        function wrapClaimResult(name, busyCheck, statusId, buttonId) {
+            const original = window[name];
+            if (typeof original !== "function") return;
+            window[name] = async function(...args) {
+                if (autoClaimRunning && !window.__autoClaimInternalCall) return { success:false, message:"Auto Claim is running" };
+                try {
+                    // The original async handler already waits for the server response.
+                    await original.apply(this, args);
+                    const item = autoClaimItems.find(entry => entry.status === statusId);
+                    const success = item ? autoClaimIsSuccess(item) :
+                        /successfully|claimed|claim successful/i.test((document.getElementById(statusId)?.textContent || "") + " " + (document.getElementById(buttonId)?.textContent || ""));
+                    return { success, message:document.getElementById(statusId)?.textContent || (success ? "Success" : "Failed") };
+                } catch (error) {
+                    return { success:false, message:error?.message || "Claim failed" };
+                }
+            };
+        }
+        // The AUTO CLAIM runner calls the original handlers through this internal gate.
+        window.__autoClaimInternalCall = false;
+        const __autoOriginals = {};
+        ["claimDailyReward","claimLuckyFreeSpin","claimCampaignBonus","claimVipReward","claimRebetReward","claimReferralBonus","claimAvatarChangeReward","saveNicknameAndClaim"].forEach(name => {
+            __autoOriginals[name] = window[name];
+        });
+        autoClaimItems.forEach(item => {
+            const name = item.key === "daily" ? "claimDailyReward" :
+                item.key === "spin" ? "claimLuckyFreeSpin" :
+                item.key === "betcomp" || item.key === "rebate" ? "claimCampaignBonus" :
+                item.key === "vip0" ? "claimVipReward" :
+                item.key === "rebet" ? "claimRebetReward" :
+                item.key === "referral" ? "claimReferralBonus" :
+                item.key === "avatar" ? "claimAvatarChangeReward" : "saveNicknameAndClaim";
+            item.run = async () => {
+                window.__autoClaimInternalCall = true;
+                try { return await __autoOriginals[name](...(name === "claimCampaignBonus" ? [item.key] : name === "claimVipReward" ? [0] : [])); }
+                finally { window.__autoClaimInternalCall = false; }
+            };
+        });
+        ["claimDailyReward","claimLuckyFreeSpin","claimCampaignBonus","claimVipReward","claimRebetReward","claimReferralBonus","claimAvatarChangeReward","saveNicknameAndClaim"].forEach(name => {
+            const original = __autoOriginals[name];
+            if (typeof original !== "function") return;
+            window[name] = async function(...args) {
+                if (autoClaimRunning && !window.__autoClaimInternalCall) return { success:false, message:"Auto Claim is running" };
+                const result = original.apply(this, args);
+                if (result && typeof result.then === "function") await result;
+                const mapping = {
+                    claimDailyReward:"dailyRewardStatus", claimLuckyFreeSpin:"luckyFreeSpinStatus",
+                    claimCampaignBonus:args[0] === "betComp" ? "betCompRewardStatus" : "rebateRewardStatus",
+                    claimVipReward:"vipRewardStatus", claimRebetReward:"rebetRewardStatus",
+                    claimReferralBonus:"referralBonusStatus", claimAvatarChangeReward:"avatarRewardStatus",
+                    saveNicknameAndClaim:"nicknameRewardStatus"
+                };
+                const statusId = mapping[name];
+                const item = autoClaimItems.find(entry => entry.status === statusId);
+                const success = item ? autoClaimIsSuccess(item) : /successfully|claimed/i.test(document.getElementById(statusId)?.textContent || "");
+                return { success, message:document.getElementById(statusId)?.textContent || (success ? "Success" : "Failed") };
+            };
+        });
+
+</script>
 
 </body>
 </html>
