@@ -550,6 +550,27 @@
             box-shadow:none;
         }
         .daily-reward-card .daily-draw-button:disabled { opacity:.55; cursor:not-allowed; }
+        .daily-reward-card .daily-draw-button.daily-spin-running {
+            animation: dailySpinPulse .75s ease-in-out infinite alternate;
+            filter: brightness(1.18);
+            cursor: progress;
+        }
+        @keyframes dailySpinPulse {
+            from { transform: scale(1); box-shadow: 0 0 0 rgba(245,158,11,0); }
+            to { transform: scale(1.035); box-shadow: 0 0 16px rgba(245,158,11,.55); }
+        }
+        .daily-spin-wheel-wrap { display:flex; justify-content:center; margin:14px auto 8px; }
+        .daily-spin-wheel {
+            width:112px; height:112px; border-radius:50%;
+            border:5px solid #fbbf24;
+            background:conic-gradient(#ef4444 0 45deg,#f59e0b 45deg 90deg,#22c55e 90deg 135deg,#3b82f6 135deg 180deg,#a855f7 180deg 225deg,#ec4899 225deg 270deg,#14b8a6 270deg 315deg,#f97316 315deg 360deg);
+            box-shadow:0 0 0 4px rgba(251,191,36,.15),0 0 22px rgba(245,158,11,.25);
+            position:relative; transform:rotate(0deg);
+        }
+        .daily-spin-wheel:before { content:'★'; position:absolute; inset:0; display:grid; place-items:center; margin:auto; width:34px; height:34px; border-radius:50%; background:#fff; color:#7c2d12; font-size:20px; box-shadow:0 2px 8px #0008; }
+        .daily-spin-wheel:after { content:''; position:absolute; left:calc(50% - 8px); top:-13px; border-left:8px solid transparent; border-right:8px solid transparent; border-top:0; border-bottom:17px solid #fff; filter:drop-shadow(0 2px 2px #0008); }
+        .daily-spin-wheel.is-spinning { animation:dailyWheelRotate 4s cubic-bezier(.12,.72,.12,1) forwards; }
+        @keyframes dailyWheelRotate { from { transform:rotate(0deg); } to { transform:rotate(1800deg); } }
         .betcomp-reward-card, .rebate-reward-card { margin-top:14px; text-align:center; border:1px solid rgba(100,170,255,.30); }
         .betcomp-reward-card h3, .rebate-reward-card h3 { color:#fff; margin:0 0 8px; font-size:18px; }
         .betcomp-reward-card p, .rebate-reward-card p { color:#aaa; font-size:12px; line-height:1.55; margin:0 0 14px; }
@@ -997,6 +1018,7 @@ a { color: #8de3e7; }
                 <h3>FREE SPIN</h3>
                 <p>Use your available free spins here.</p>
                 <div class="daily-free-spin-count" id="dailyFreeSpinCount" aria-live="polite">Free Spins Available: —</div>
+                <div class="daily-spin-wheel-wrap"><div class="daily-spin-wheel" id="dailySpinWheel" aria-label="Free spin wheel"></div></div>
                 <button type="button" class="daily-draw-button" id="btnDailyDraw" onclick="drawDailySpin()">USE FREE SPIN</button>
                 <div id="dailyDrawStatus" class="avatar-reward-status" aria-live="polite"></div>
             </div>
@@ -1789,12 +1811,14 @@ a { color: #8de3e7; }
             if (dailyDrawBusy) return;
             if (!authToken) return showToast("Please login first", "error");
 
-            // Use the latest server count so one click consumes all currently available spins.
-            if (freeSpinCount === null) {
-                await fetchFreeSpinCount();
-            }
-            const spinsToUse = Math.floor(Number(freeSpinCount));
-            if (!Number.isFinite(spinsToUse) || spinsToUse < 1) {
+            // Refresh the count when possible. If the info endpoint is unavailable,
+            // try exactly one draw; the draw API remains authoritative and rejects
+            // the request if the account has no eligible free spin.
+            if (freeSpinCount === null) await fetchFreeSpinCount();
+            const knownCount = Number(freeSpinCount);
+            // Always submit a single spin per click, even when the account has multiple spins.
+            const spinsToUse = 1;
+            if (freeSpinCount !== null && (!Number.isFinite(knownCount) || knownCount < 1)) {
                 showToast("No free spins available", "error");
                 return;
             }
@@ -1803,15 +1827,22 @@ a { color: #8de3e7; }
             const status = document.getElementById("dailyDrawStatus");
             if (!button || !status) return;
 
-            const confirmed = window.confirm(`You have ${spinsToUse} free spin${spinsToUse === 1 ? "" : "s"} available. Use all ${spinsToUse} now?`);
-            if (!confirmed) return;
-
             dailyDrawBusy = true;
             button.disabled = true;
             button.textContent = "SPINNING...";
-            status.textContent = `Using all ${spinsToUse} available free spins...`;
+            button.classList.add("daily-spin-running");
+            const wheel = document.getElementById("dailySpinWheel");
+            if (wheel) {
+                wheel.classList.remove("is-spinning");
+                void wheel.offsetWidth;
+                wheel.classList.add("is-spinning");
+            }
+            status.textContent = "Spin request sent. Waiting for the server result...";
+            status.style.color = "#7dd3fc";
+            const animationStartedAt = Date.now();
 
             try {
+                // Keep the verified server endpoint and payload unchanged.
                 const response = await fetch(`${AUTH_API_BASE}/game/api/lw/v1/draw`, {
                     method: "POST",
                     headers: {
@@ -1821,39 +1852,76 @@ a { color: #8de3e7; }
                         "Token": authToken
                     },
                     body: JSON.stringify({
-                        count: spinsToUse,
+                        count: 1,
                         gameID: 101
                     })
                 });
 
-                const raw = await response.json();
-                const result = Array.isArray(raw) ? raw[0] : raw;
-                if (!response.ok || Number(result?.code) !== 0) {
-                    throw new Error(result?.msg || `Spin failed (${response.status})`);
+                const responseText = await response.text();
+                let raw;
+                try {
+                    raw = JSON.parse(responseText);
+                } catch {
+                    throw new Error(`Spin API returned an invalid response (HTTP ${response.status}).`);
                 }
 
-                const prize = result.data || {};
-                const prizeAmount = prize.prizeAmount;
-                status.textContent = prizeAmount != null
-                    ? `All ${spinsToUse} free spins completed! Prize: ${prizeAmount}`
-                    : `All ${spinsToUse} free spins completed successfully.`;
-                showToast(status.textContent, "success");
-                if (typeof fetchProfile === "function") {
-                    try { await fetchProfile(); } catch (e) { console.warn("Profile refresh failed:", e); }
+                const result = Array.isArray(raw) ? raw[0] : raw;
+                if (!response.ok || Number(result?.code) !== 0) {
+                    throw new Error(result?.msg || `Spin failed (HTTP ${response.status}).`);
                 }
-                await fetchFreeSpinCount();
+
+                // The server is authoritative: only show a prize after code 0.
+                const prize = result?.data && typeof result.data === "object" ? result.data : {};
+                const prizeAmount = prize.prizeAmount;
+                const prizeSpin = prize.prizeSpin;
+
+                // Let the visual wheel finish before revealing the server-confirmed prize.
+                const remainingAnimation = Math.max(0, 4000 - (Date.now() - animationStartedAt));
+                if (remainingAnimation) await new Promise(resolve => setTimeout(resolve, remainingAnimation));
+
+                freeSpinCount = Math.max(0, spinsToUse - 1);
+                const prizeText = prizeAmount !== undefined && prizeAmount !== null
+                    ? `Prize received: ₹${prizeAmount}.`
+                    : "The server confirmed your spin successfully.";
+                const extraSpinText = Number(prizeSpin) > 0
+                    ? ` Bonus spins: ${Number(prizeSpin)}.`
+                    : "";
+
+                status.textContent = `${prizeText}${extraSpinText}`;
+                status.style.color = "#22c55e";
+                showToast(status.textContent, "success");
+
+                const countLabel = document.getElementById("dailyFreeSpinCount");
+                const bonusCountLabel = document.getElementById("luckyFreeSpinInfo");
+                if (countLabel) countLabel.textContent = `Free Spins Available: ${freeSpinCount}`;
+                if (bonusCountLabel) bonusCountLabel.textContent = `Free spins available: ${freeSpinCount}`;
+
+                if (typeof fetchProfile === "function") {
+                    try { await fetchProfile(); }
+                    catch (refreshError) { console.warn("Profile refresh after successful spin failed:", refreshError); }
+                }
+
+                // Refresh the authoritative count, but don't turn a successful draw into an error.
+                try { await fetchFreeSpinCount(); }
+                catch (refreshError) { console.warn("Free-spin count refresh failed:", refreshError); }
             } catch (error) {
+                const wheel = document.getElementById("dailySpinWheel");
+                if (wheel) wheel.classList.remove("is-spinning");
                 status.textContent = error.message || "Unable to spin right now.";
+                status.style.color = "#ef4444";
                 showToast(status.textContent, "error");
+                try { await fetchFreeSpinCount(); } catch (refreshError) {
+                    console.warn("Free-spin count refresh after error failed:", refreshError);
+                }
             } finally {
                 dailyDrawBusy = false;
-                // Keep the button disabled when the refreshed server balance is zero.
+                button.classList.remove("daily-spin-running");
+                const wheel = document.getElementById("dailySpinWheel");
+                if (wheel) wheel.classList.remove("is-spinning");
                 button.disabled = freeSpinCount !== null && freeSpinCount < 1;
-                if (freeSpinCount !== null) {
-                    button.textContent = freeSpinCount > 0 ? "USE FREE SPIN" : "NO FREE SPINS";
-                } else {
-                    button.textContent = "USE FREE SPIN";
-                }
+                button.textContent = freeSpinCount !== null && freeSpinCount < 1
+                    ? "NO FREE SPINS"
+                    : "USE FREE SPIN";
             }
         }
 
