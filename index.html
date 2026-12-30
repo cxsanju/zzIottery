@@ -1058,11 +1058,18 @@ a { color: #8de3e7; }
             <div class="info-box">
                 <div class="dash-form-group">
                     <label>Select Amount</label>
-                    <!-- Container for dynamically populated buttons -->
                     <div class="quick-amounts" id="quickAmountContainer">
-                        <div style="color:#777; font-size:13px; grid-column: span 3;">Loading amounts...</div>
+                        <div class="amount-btn" onclick="selectAmount(100, this)">₹100</div>
+                        <div class="amount-btn" onclick="selectAmount(200, this)">₹200</div>
+                        <div class="amount-btn" onclick="selectAmount(500, this)">₹500</div>
+                        <div class="amount-btn" onclick="selectAmount(1000, this)">₹1000</div>
+                        <div class="amount-btn" onclick="selectAmount(2000, this)">₹2000</div>
+                        <div class="amount-btn" onclick="selectAmount(5000, this)">₹5000</div>
+                        <div class="amount-btn" onclick="selectAmount(10000, this)">₹10000</div>
+                        <div class="amount-btn" onclick="selectAmount(20000, this)">₹20000</div>
+                        <div class="amount-btn" onclick="selectAmount(50000, this)">₹50000</div>
                     </div>
-                    <input type="number" id="depositAmount" placeholder="Enter custom amount" oninput="clearAmountSelection()">
+                    <input type="number" id="depositAmount" step="1" placeholder="Enter custom amount" oninput="clearAmountSelection()">
                 </div>
 
                 <div class="dash-form-group" style="margin-top:20px;">
@@ -2719,7 +2726,10 @@ a { color: #8de3e7; }
                         let channelHtml = '';
                         channels.forEach(ch => {
                             const channelId = Number(ch.id);
-                            const minAmount = Number(ch.minAmount || 0);
+                            // Display a minimum of ₹300 for every payment method,
+                            // while preserving any higher minimum imposed by the API.
+                            const apiMinAmount = Number(ch.minAmount || 0);
+                            const minAmount = Math.max(300, apiMinAmount);
                             const maxAmount = Number(ch.maxAmount || 0);
                             const icon = ch.channelIcon || ch.channelIconUrl || ch.icon || "";
                             const title = String(ch.title || ch.channelName || "Payment Method").replace(/[<>&"]/g, "");
@@ -2740,17 +2750,11 @@ a { color: #8de3e7; }
                         channelContainer.innerHTML = '<div style="color:var(--neon-pink); font-size:13px;">No payment methods available.</div>';
                     }
 
-                    // 2. Render Amounts
-                    const amounts = data.data.rcgAwardList || [];
-                    if(amounts.length > 0) {
-                        let amountHtml = '';
-                        amounts.forEach(am => {
-                            amountHtml += `<div class="amount-btn" onclick="selectAmount(${am.amount}, this)">₹${am.amount}</div>`;
-                        });
-                        amountContainer.innerHTML = amountHtml;
-                    } else {
-                        amountContainer.innerHTML = '<div style="color:#777; font-size:13px; grid-column: span 3;">No quick amounts.</div>';
-                    }
+                    // Keep the requested amount choices visible regardless of API presets.
+                    // The payment minimum is checked only when the user presses Proceed.
+                    amountContainer.innerHTML = [100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000].map(amount =>
+                        `<div class="amount-btn" onclick="selectAmount(${amount}, this)">₹${amount}</div>`
+                    ).join('');
                     
                 } else {
                     channelContainer.innerHTML = '<div style="color:red; font-size:13px;">Failed to load channels (API Error).</div>';
@@ -2796,9 +2800,10 @@ a { color: #8de3e7; }
                 return showToast("Select a payment method below", "error");
             }
 
-            const min = Number(selectedChannel.dataset.min || 0);
+            const channelMin = Number(selectedChannel.dataset.min || 0);
+            const min = Math.max(300, channelMin);
             const max = Number(selectedChannel.dataset.max || 0);
-            if (min && amount < min) return showToast(`Minimum for this method is ₹${min}`, "error");
+            if (amount < min) return showToast(`Channel not support. Minimum deposit ₹${min}.`, "error");
             if (max && amount > max) return showToast(`Maximum for this method is ₹${max}`, "error");
 
             const previousText = btn ? btn.innerText : "";
